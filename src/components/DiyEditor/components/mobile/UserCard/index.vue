@@ -5,7 +5,7 @@
         <el-avatar :size="60">
           <Icon icon="ep:avatar" :size="60" />
         </el-avatar>
-        <span class="text-18px font-bold">{{ appTitleStr || '青民保服' }}</span>
+        <span class="text-18px font-bold">{{ appTitleStr || '轻MES' }}</span>
       </div>
       <Icon icon="tdesign:qrcode" :size="20" />
     </div>

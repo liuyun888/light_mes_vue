@@ -13,7 +13,7 @@
             alt=""
             class="mr-10px w-46px"
             src="@/assets/imgs/logo.png"
-            v-show="appTitle == '青民保服'"
+            v-show="appTitle == '轻MES'"
           />
           <span class="text-24px font-ddjb">{{
             appTitle || underlineToHump(appStore.getTitle)
@@ -48,7 +48,7 @@
               alt=""
               class="mr-10px w-46px"
               src="@/assets/imgs/logo.png"
-              v-show="appTitle == '青民保服'"
+              v-show="appTitle == '轻MES'"
             />
             <span class="text-24px font-ddjb">{{
               appTitle || underlineToHump(appStore.getTitle)
@@ -108,7 +108,7 @@ onMounted(async () => {
     )
     authUtil.setTenantId(res1)
     const res2 = await LoginApi.getDeptNameByUrl(hostName)
-    appTitle.value = res2.deptName || '青民保服'
+    appTitle.value = res2.deptName || '轻MES'
     localStorage.setItem('appTopLevelTitle', appTitle.value)
     if (hostName != res2.url) {
       window.location.replace(res2.url)

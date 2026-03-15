@@ -76,7 +76,7 @@ watch(
       <img
         class="w-[calc(var(--logo-height)-10px)]"
         src="@/assets/imgs/logo.png"
-        v-show="appTitle == '青民保服'"
+        v-show="appTitle == '轻MES'"
       />
       <div
         v-if="show"

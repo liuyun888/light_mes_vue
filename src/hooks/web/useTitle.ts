@@ -17,7 +17,7 @@ export const useTitle = (newTitle?: string) => {
         // 获取appTitle
         const appTitleStr = localStorage.getItem('appTopLevelTitle')
         if (appTitleStr) {
-          document.title = appTitleStr + n.split('青民保服')[1]
+          document.title = appTitleStr + n.split('轻MES')[1]
         }
       }
     },

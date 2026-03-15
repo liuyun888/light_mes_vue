@@ -260,7 +260,7 @@ const handleLogin = async (params) => {
     if (res && res.url && res.orgShortname) {
       localStorage.setItem('appTitle', res.orgShortname)
     } else {
-      localStorage.setItem('appTitle', '青民保服')
+      localStorage.setItem('appTitle', '轻MES')
     }
 
     if (!redirect.value) {
