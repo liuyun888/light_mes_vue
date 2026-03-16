@@ -8,10 +8,10 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="产品编号（创建后不可修改）" prop="code">
+      <el-form-item label="产品编号" prop="code">
         <el-input
           v-model="queryParams.code"
-          placeholder="请输入产品编号（创建后不可修改）"
+          placeholder="请输入产品编号"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -35,59 +35,17 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="计量单位ID，关联 mes_unit.id" prop="unitId">
+      <el-form-item label="计量单位" prop="unitId">
         <el-input
           v-model="queryParams.unitId"
-          placeholder="请输入计量单位ID，关联 mes_unit.id"
+          placeholder="请输入计量单位 ID（后续可优化为下拉）"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="默认工艺路线ID，关联 mes_route.id" prop="defaultRouteId">
-        <el-input
-          v-model="queryParams.defaultRouteId"
-          placeholder="请输入默认工艺路线ID，关联 mes_route.id"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="当前库存数量（由入库/出库自动维护）" prop="stockQty">
-        <el-input
-          v-model="queryParams.stockQty"
-          placeholder="请输入当前库存数量（由入库/出库自动维护）"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="库存预警数量，低于该值时报警" prop="stockWarnQty">
-        <el-input
-          v-model="queryParams.stockWarnQty"
-          placeholder="请输入库存预警数量，低于该值时报警"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="自定义字段 JSON Map<String,Object>" prop="customFields">
-        <el-input
-          v-model="queryParams.customFields"
-          placeholder="请输入自定义字段 JSON Map<String,Object>"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input
-          v-model="queryParams.remark"
-          placeholder="请输入备注"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
+      <el-form-item label="库存预警" prop="stockWarn">
+        <el-switch v-model="queryParams.stockWarn" inline-prompt active-text="仅预警" inactive-text="全部" />
       </el-form-item>
       <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
@@ -101,77 +59,69 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
-        <el-button
-          type="primary"
-          plain
-          @click="openForm('create')"
-          v-hasPermi="['mes:product:create']"
-        >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
-        </el-button>
-        <el-button
-          type="success"
-          plain
-          @click="handleExport"
-          :loading="exportLoading"
-          v-hasPermi="['mes:product:export']"
-        >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
-        </el-button>
+        <ql-button
+          :btnType="'search'"
+          :showType="'primary'"
+          :text="'搜索'"
+          @handle-click="handleQuery"
+        />
+        <ql-button
+          :btnType="'reset'"
+          :showType="'info'"
+          :plain="true"
+          :text="'重置'"
+          @handle-click="resetQuery"
+        />
       </el-form-item>
     </el-form>
   </ContentWrap>
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="产品编号（创建后不可修改）" align="center" prop="code" />
-      <el-table-column label="产品名称" align="center" prop="name" />
-      <el-table-column label="规格型号" align="center" prop="spec" />
-      <el-table-column label="计量单位ID，关联 mes_unit.id" align="center" prop="unitId" />
-      <el-table-column label="默认工艺路线ID，关联 mes_route.id" align="center" prop="defaultRouteId" />
-      <el-table-column label="当前库存数量（由入库/出库自动维护）" align="center" prop="stockQty" />
-      <el-table-column label="库存预警数量，低于该值时报警" align="center" prop="stockWarnQty" />
-      <el-table-column label="自定义字段 JSON Map<String,Object>" align="center" prop="customFields" />
-      <el-table-column label="备注" align="center" prop="remark" />
-      <el-table-column
-        label="创建时间"
-        align="center"
-        prop="createTime"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column label="操作" align="center" min-width="120px">
-        <template #default="scope">
-          <el-button
-            link
-            type="primary"
-            @click="openForm('update', scope.row.id)"
-            v-hasPermi="['mes:product:update']"
-          >
-            编辑
-          </el-button>
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['mes:product:delete']"
-          >
-            删除
-          </el-button>
-        </template>
-      </el-table-column>
-    </el-table>
-    <!-- 分页 -->
-    <Pagination
-      :total="total"
-      v-model:page="queryParams.pageNo"
-      v-model:limit="queryParams.pageSize"
-      @pagination="getList"
-    />
+    <ql-table2
+      :data="tableData"
+      :tableColumn="tableColumn"
+      :tableConfig="tableConfig"
+      @change-page="changePage"
+    >
+      <template #btnSlot>
+        <ql-button
+          :btnType="'add'"
+          :showType="'primary'"
+          :strokeWidth="'5'"
+          :text="'新增'"
+          @handle-click="openForm('create')"
+          v-hasPermi="['mes:product:create']"
+        />
+        <ql-button
+          :btnType="'export'"
+          :showType="'info'"
+          :plain="true"
+          :text="'导出'"
+          @handle-click="handleExport"
+          :loading="exportLoading"
+          v-hasPermi="['mes:product:export']"
+        />
+      </template>
+      <template #operate="{ scope }">
+        <ql-button
+          :btnType="'linkedit'"
+          :isLink="true"
+          :showType="'primary'"
+          :linkText="'编辑'"
+          @handle-click="openForm('update', scope.id)"
+          v-hasPermi="['mes:product:update']"
+        />
+        <ql-button
+          :btnType="'linkdelete'"
+          :isLink="true"
+          :showType="'primary'"
+          :linkText="'删除'"
+          @handle-click="handleDelete(scope.id)"
+          v-hasPermi="['mes:product:delete']"
+        />
+      </template>
+    </ql-table2>
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
@@ -191,8 +141,8 @@ const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 
 const loading = ref(true) // 列表的加载中
-const list = ref<ProductVO[]>([]) // 列表的数据
-const total = ref(0) // 列表的总页数
+const tableData = ref<ProductVO[]>([]) // 列表的数据
+const total = ref(0) // 列表的总条数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -201,25 +151,60 @@ const queryParams = reactive({
   spec: undefined,
   unitId: undefined,
   defaultRouteId: undefined,
-  stockQty: undefined,
-  stockWarnQty: undefined,
-  customFields: undefined,
-  remark: undefined,
+  stockWarn: undefined,
   createTime: []
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
+
+// 列表显示列
+const tableColumn = ref([
+  { label: '产品编号', prop: 'code', minWidth: '120' },
+  { label: '产品名称', prop: 'name', minWidth: '150' },
+  { label: '规格型号', prop: 'spec', minWidth: '150' },
+  { label: '计量单位', prop: 'unitName', minWidth: '120' },
+  { label: '默认工艺路线', prop: 'defaultRouteName', minWidth: '150' },
+  { label: '当前库存', prop: 'stockQty', minWidth: '100' },
+  { label: '库存预警数量', prop: 'stockWarnQty', minWidth: '130' },
+  { label: '备注', prop: 'remark', minWidth: '200' },
+  { label: '创建时间', prop: 'createTime', formatter: dateFormatter, minWidth: '180' },
+  { fixed: 'right', label: '操作', slot: 'operate', minWidth: '180' }
+])
+
+// 列表配置
+const tableConfig = ref({
+  btnSlot: 'btnSlot',
+  isCanFilter: true,
+  isCanSelect: false,
+  loading,
+  isPage: true,
+  total,
+  apiKey: 'mes-product',
+  pageNo: queryParams.pageNo,
+  pageSize: queryParams.pageSize
+})
 
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
   try {
     const data = await ProductApi.getProductPage(queryParams)
-    list.value = data.list
+    tableData.value = data.list
     total.value = data.total
   } finally {
     loading.value = false
   }
+}
+
+// 翻页
+const changePage = (attr, num) => {
+  if (attr === '1') {
+    queryParams.pageNo = num
+  } else {
+    queryParams.pageNo = 1
+    queryParams.pageSize = num
+  }
+  getList()
 }
 
 /** 搜索按钮操作 */

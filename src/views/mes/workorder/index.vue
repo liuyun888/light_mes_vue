@@ -194,83 +194,50 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="工单编号（租户内唯一）" align="center" prop="orderNo" />
-      <el-table-column label="产品ID" align="center" prop="productId" />
-      <el-table-column label="产品名称（快照，创建时固化）" align="center" prop="productName" />
-      <el-table-column label="产品编号（快照，创建时固化）" align="center" prop="productCode" />
-      <el-table-column label="工艺路线ID（快照来源，可为空）" align="center" prop="routeId" />
-      <el-table-column label="工单状态：0未开始 1执行中 2已结束 3已取消" align="center" prop="status" />
-      <el-table-column label="计划数量" align="center" prop="planQty" />
-      <el-table-column label="累计良品数（报工汇总）" align="center" prop="goodQty" />
-      <el-table-column label="累计不良品数（报工汇总）" align="center" prop="defectQty" />
-      <el-table-column
-        label="计划开始时间"
-        align="center"
-        prop="planStart"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column
-        label="计划结束时间"
-        align="center"
-        prop="planEnd"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column
-        label="实际开始时间（点击"开始"时自动填充）"
-        align="center"
-        prop="actualStart"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column
-        label="实际结束时间（点击"结束"时自动填充）"
-        align="center"
-        prop="actualEnd"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column label="工单二维码图片OSS URL（异步生成）" align="center" prop="qrCodeUrl" />
-      <el-table-column label="自定义字段 JSON Map<String,Object>" align="center" prop="customFields" />
-      <el-table-column label="备注" align="center" prop="remark" />
-      <el-table-column
-        label="创建时间"
-        align="center"
-        prop="createTime"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column label="操作" align="center" min-width="120px">
-        <template #default="scope">
-          <el-button
-            link
-            type="primary"
-            @click="openForm('update', scope.row.id)"
-            v-hasPermi="['mes:work-order:update']"
-          >
-            编辑
-          </el-button>
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['mes:work-order:delete']"
-          >
-            删除
-          </el-button>
-        </template>
-      </el-table-column>
-    </el-table>
-    <!-- 分页 -->
-    <Pagination
-      :total="total"
-      v-model:page="queryParams.pageNo"
-      v-model:limit="queryParams.pageSize"
-      @pagination="getList"
-    />
+    <ql-table2
+      :data="tableData"
+      :tableColumn="tableColumn"
+      :tableConfig="tableConfig"
+      @change-page="changePage"
+    >
+      <template #btnSlot>
+        <ql-button
+          :btnType="'add'"
+          :showType="'primary'"
+          :strokeWidth="'5'"
+          :text="'新增'"
+          @handle-click="openForm('create')"
+          v-hasPermi="['mes:work-order:create']"
+        />
+        <ql-button
+          :btnType="'export'"
+          :showType="'info'"
+          :plain="true"
+          :text="'导出'"
+          @handle-click="handleExport"
+          :loading="exportLoading"
+          v-hasPermi="['mes:work-order:export']"
+        />
+      </template>
+      <template #operate="{ scope }">
+        <ql-button
+          :btnType="'linkedit'"
+          :isLink="true"
+          :showType="'primary'"
+          :linkText="'编辑'"
+          @handle-click="openForm('update', scope.id)"
+          v-hasPermi="['mes:work-order:update']"
+        />
+        <ql-button
+          :btnType="'linkdelete'"
+          :isLink="true"
+          :showType="'primary'"
+          :linkText="'删除'"
+          @handle-click="handleDelete(scope.id)"
+          v-hasPermi="['mes:work-order:delete']"
+        />
+      </template>
+    </ql-table2>
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
@@ -290,8 +257,8 @@ const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 
 const loading = ref(true) // 列表的加载中
-const list = ref<WorkOrderVO[]>([]) // 列表的数据
-const total = ref(0) // 列表的总页数
+const tableData = ref<WorkOrderVO[]>([]) // 列表的数据
+const total = ref(0) // 列表的总条数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -320,16 +287,59 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 
+// 列表显示列
+const tableColumn = ref([
+  { label: '工单编号', prop: 'orderNo', minWidth: '140' },
+  { label: '产品名称', prop: 'productName', minWidth: '150' },
+  { label: '产品编号', prop: 'productCode', minWidth: '140' },
+  { label: '工艺路线', prop: 'routeId', minWidth: '120' },
+  { label: '状态', prop: 'status', minWidth: '100' },
+  { label: '计划数量', prop: 'planQty', minWidth: '100' },
+  { label: '良品数', prop: 'goodQty', minWidth: '100' },
+  { label: '不良数', prop: 'defectQty', minWidth: '100' },
+  { label: '计划开始', prop: 'planStart', formatter: dateFormatter, minWidth: '160' },
+  { label: '计划结束', prop: 'planEnd', formatter: dateFormatter, minWidth: '160' },
+  { label: '实际开始', prop: 'actualStart', formatter: dateFormatter, minWidth: '160' },
+  { label: '实际结束', prop: 'actualEnd', formatter: dateFormatter, minWidth: '160' },
+  { label: '备注', prop: 'remark', minWidth: '200' },
+  { label: '创建时间', prop: 'createTime', formatter: dateFormatter, minWidth: '180' },
+  { fixed: 'right', label: '操作', slot: 'operate', minWidth: '180' }
+])
+
+// 列表配置
+const tableConfig = ref({
+  btnSlot: 'btnSlot',
+  isCanFilter: true,
+  isCanSelect: false,
+  loading,
+  isPage: true,
+  total,
+  apiKey: 'mes-workorder',
+  pageNo: queryParams.pageNo,
+  pageSize: queryParams.pageSize
+})
+
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
   try {
     const data = await WorkOrderApi.getWorkOrderPage(queryParams)
-    list.value = data.list
+    tableData.value = data.list
     total.value = data.total
   } finally {
     loading.value = false
   }
+}
+
+// 翻页
+const changePage = (attr, num) => {
+  if (attr === '1') {
+    queryParams.pageNo = num
+  } else {
+    queryParams.pageNo = 1
+    queryParams.pageSize = num
+  }
+  getList()
 }
 
 /** 搜索按钮操作 */

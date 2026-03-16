@@ -8,7 +8,7 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="出库单编号（租户内唯一）" prop="outboundNo">
+      <el-form-item label="出库单号" prop="outboundNo">
         <el-input
           v-model="queryParams.outboundNo"
           placeholder="请输入出库单编号（租户内唯一）"
@@ -17,7 +17,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="出库类型：1生产领料 2销售出库 3其他出库" prop="outboundType">
+      <el-form-item label="出库类型" prop="outboundType">
         <el-select
           v-model="queryParams.outboundType"
           placeholder="请选择出库类型：1生产领料 2销售出库 3其他出库"
@@ -27,7 +27,7 @@
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="关联工单ID（生产领料时填写）" prop="workOrderId">
+      <el-form-item label="工单ID" prop="workOrderId">
         <el-input
           v-model="queryParams.workOrderId"
           placeholder="请输入关联工单ID（生产领料时填写）"
@@ -36,7 +36,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="关联工单编号（冗余快照）" prop="workOrderNo">
+      <el-form-item label="工单编号" prop="workOrderNo">
         <el-input
           v-model="queryParams.workOrderNo"
           placeholder="请输入关联工单编号（冗余快照）"
@@ -45,7 +45,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="状态：0待审核 1已审核 2已驳回" prop="status">
+      <el-form-item label="状态" prop="status">
         <el-select
           v-model="queryParams.status"
           placeholder="请选择状态：0待审核 1已审核 2已驳回"
@@ -55,7 +55,7 @@
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="出库总数量" prop="totalQty">
+      <el-form-item label="总数量" prop="totalQty">
         <el-input
           v-model="queryParams.totalQty"
           placeholder="请输入出库总数量"
@@ -64,7 +64,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="审核人用户ID" prop="approveUserId">
+      <el-form-item label="审核人ID" prop="approveUserId">
         <el-input
           v-model="queryParams.approveUserId"
           placeholder="请输入审核人用户ID"
@@ -93,7 +93,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="出库备注" prop="remark">
+      <el-form-item label="备注" prop="remark">
         <el-input
           v-model="queryParams.remark"
           placeholder="请输入出库备注"
@@ -114,84 +114,69 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
-        <el-button
-          type="primary"
-          plain
-          @click="openForm('create')"
-          v-hasPermi="['mes:outbound-order:create']"
-        >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
-        </el-button>
-        <el-button
-          type="success"
-          plain
-          @click="handleExport"
-          :loading="exportLoading"
-          v-hasPermi="['mes:outbound-order:export']"
-        >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
-        </el-button>
+        <ql-button
+          :btnType="'search'"
+          :showType="'primary'"
+          :text="'搜索'"
+          @handle-click="handleQuery"
+        />
+        <ql-button
+          :btnType="'reset'"
+          :showType="'info'"
+          :plain="true"
+          :text="'重置'"
+          @handle-click="resetQuery"
+        />
       </el-form-item>
     </el-form>
   </ContentWrap>
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="出库单编号（租户内唯一）" align="center" prop="outboundNo" />
-      <el-table-column label="出库类型：1生产领料 2销售出库 3其他出库" align="center" prop="outboundType" />
-      <el-table-column label="关联工单ID（生产领料时填写）" align="center" prop="workOrderId" />
-      <el-table-column label="关联工单编号（冗余快照）" align="center" prop="workOrderNo" />
-      <el-table-column label="状态：0待审核 1已审核 2已驳回" align="center" prop="status" />
-      <el-table-column label="出库总数量" align="center" prop="totalQty" />
-      <el-table-column label="审核人用户ID" align="center" prop="approveUserId" />
-      <el-table-column
-        label="审核时间"
-        align="center"
-        prop="approveTime"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column label="审核备注" align="center" prop="approveRemark" />
-      <el-table-column label="出库备注" align="center" prop="remark" />
-      <el-table-column
-        label="创建时间"
-        align="center"
-        prop="createTime"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column label="操作" align="center" min-width="120px">
-        <template #default="scope">
-          <el-button
-            link
-            type="primary"
-            @click="openForm('update', scope.row.id)"
-            v-hasPermi="['mes:outbound-order:update']"
-          >
-            编辑
-          </el-button>
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['mes:outbound-order:delete']"
-          >
-            删除
-          </el-button>
-        </template>
-      </el-table-column>
-    </el-table>
-    <!-- 分页 -->
-    <Pagination
-      :total="total"
-      v-model:page="queryParams.pageNo"
-      v-model:limit="queryParams.pageSize"
-      @pagination="getList"
-    />
+    <ql-table2
+      :data="tableData"
+      :tableColumn="tableColumn"
+      :tableConfig="tableConfig"
+      @change-page="changePage"
+    >
+      <template #btnSlot>
+        <ql-button
+          :btnType="'add'"
+          :showType="'primary'"
+          :strokeWidth="'5'"
+          :text="'新增'"
+          @handle-click="openForm('create')"
+          v-hasPermi="['mes:outbound-order:create']"
+        />
+        <ql-button
+          :btnType="'export'"
+          :showType="'info'"
+          :plain="true"
+          :text="'导出'"
+          @handle-click="handleExport"
+          :loading="exportLoading"
+          v-hasPermi="['mes:outbound-order:export']"
+        />
+      </template>
+      <template #operate="{ scope }">
+        <ql-button
+          :btnType="'linkedit'"
+          :isLink="true"
+          :showType="'primary'"
+          :linkText="'编辑'"
+          @handle-click="openForm('update', scope.id)"
+          v-hasPermi="['mes:outbound-order:update']"
+        />
+        <ql-button
+          :btnType="'linkdelete'"
+          :isLink="true"
+          :showType="'danger'"
+          :linkText="'删除'"
+          @handle-click="handleDelete(scope.id)"
+          v-hasPermi="['mes:outbound-order:delete']"
+        />
+      </template>
+    </ql-table2>
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
@@ -211,8 +196,8 @@ const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 
 const loading = ref(true) // 列表的加载中
-const list = ref<OutboundOrderVO[]>([]) // 列表的数据
-const total = ref(0) // 列表的总页数
+const tableData = ref<OutboundOrderVO[]>([]) // 列表的数据
+const total = ref(0) // 列表的总条数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -231,12 +216,42 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 
+// 列表显示列
+const tableColumn = ref([
+  { label: 'ID', prop: 'id', minWidth: '80', align: 'center' },
+  { label: '出库单号', prop: 'outboundNo', minWidth: '140', align: 'center' },
+  { label: '出库类型', prop: 'outboundType', minWidth: '120', align: 'center' },
+  { label: '工单ID', prop: 'workOrderId', minWidth: '120', align: 'center' },
+  { label: '工单编号', prop: 'workOrderNo', minWidth: '140', align: 'center' },
+  { label: '状态', prop: 'status', minWidth: '100', align: 'center' },
+  { label: '总数量', prop: 'totalQty', minWidth: '120', align: 'center' },
+  { label: '审核人ID', prop: 'approveUserId', minWidth: '120', align: 'center' },
+  { label: '审核时间', prop: 'approveTime', formatter: dateFormatter, minWidth: '180', align: 'center' },
+  { label: '审核备注', prop: 'approveRemark', minWidth: '180', align: 'center' },
+  { label: '备注', prop: 'remark', minWidth: '180', align: 'center' },
+  { label: '创建时间', prop: 'createTime', formatter: dateFormatter, minWidth: '180', align: 'center' },
+  { fixed: 'right', label: '操作', slot: 'operate', minWidth: '150', align: 'center' }
+])
+
+// 列表配置
+const tableConfig = ref({
+  btnSlot: 'btnSlot',
+  isCanFilter: true,
+  isCanSelect: false,
+  loading,
+  isPage: true,
+  total,
+  apiKey: 'mes-outboundorder',
+  pageNo: queryParams.pageNo,
+  pageSize: queryParams.pageSize
+})
+
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
   try {
     const data = await OutboundOrderApi.getOutboundOrderPage(queryParams)
-    list.value = data.list
+    tableData.value = data.list
     total.value = data.total
   } finally {
     loading.value = false

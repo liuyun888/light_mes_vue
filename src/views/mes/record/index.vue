@@ -8,7 +8,7 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="任务ID，关联 mes_task.id" prop="taskId">
+      <el-form-item label="任务ID" prop="taskId">
         <el-input
           v-model="queryParams.taskId"
           placeholder="请输入任务ID，关联 mes_task.id"
@@ -17,7 +17,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="工单ID（冗余，加速查询）" prop="workOrderId">
+      <el-form-item label="工单ID" prop="workOrderId">
         <el-input
           v-model="queryParams.workOrderId"
           placeholder="请输入工单ID（冗余，加速查询）"
@@ -26,7 +26,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="工序ID（冗余）" prop="procedureId">
+      <el-form-item label="工序ID" prop="procedureId">
         <el-input
           v-model="queryParams.procedureId"
           placeholder="请输入工序ID（冗余）"
@@ -35,7 +35,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="工序名称（快照）" prop="procedureName">
+      <el-form-item label="工序名称" prop="procedureName">
         <el-input
           v-model="queryParams.procedureName"
           placeholder="请输入工序名称（快照）"
@@ -44,7 +44,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="报工人用户ID" prop="userId">
+      <el-form-item label="报工人ID" prop="userId">
         <el-input
           v-model="queryParams.userId"
           placeholder="请输入报工人用户ID"
@@ -53,7 +53,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="报工人姓名（快照）" prop="userName">
+      <el-form-item label="报工人" prop="userName">
         <el-input
           v-model="queryParams.userName"
           placeholder="请输入报工人姓名（快照）"
@@ -62,7 +62,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="计价方式：1计件 2计时 3混合" prop="pricingType">
+      <el-form-item label="计价方式" prop="pricingType">
         <el-select
           v-model="queryParams.pricingType"
           placeholder="请选择计价方式：1计件 2计时 3混合"
@@ -72,7 +72,7 @@
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="原始报工数（工人填写，配比换算前）" prop="reportQty">
+      <el-form-item label="报工数" prop="reportQty">
         <el-input
           v-model="queryParams.reportQty"
           placeholder="请输入原始报工数（工人填写，配比换算前）"
@@ -81,7 +81,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="良品数（= report_qty × report_ratio）" prop="goodQty">
+      <el-form-item label="良品数" prop="goodQty">
         <el-input
           v-model="queryParams.goodQty"
           placeholder="请输入良品数（= report_qty × report_ratio）"
@@ -99,7 +99,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="不良品明细 JSON Array<{itemId,itemName,qty}>" prop="defectDetail">
+      <el-form-item label="不良明细" prop="defectDetail">
         <el-input
           v-model="queryParams.defectDetail"
           placeholder="请输入不良品明细 JSON Array<{itemId,itemName,qty}>"
@@ -108,7 +108,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="报工开始时间（计时工序必填）" prop="startTime">
+      <el-form-item label="开始时间" prop="startTime">
         <el-date-picker
           v-model="queryParams.startTime"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -119,7 +119,7 @@
           class="!w-220px"
         />
       </el-form-item>
-      <el-form-item label="报工结束时间（计时工序必填）" prop="endTime">
+      <el-form-item label="结束时间" prop="endTime">
         <el-date-picker
           v-model="queryParams.endTime"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -130,7 +130,7 @@
           class="!w-220px"
         />
       </el-form-item>
-      <el-form-item label="实际工作时长（分钟，由开始/结束时间自动计算）" prop="workMinutes">
+      <el-form-item label="工时(分钟)" prop="workMinutes">
         <el-input
           v-model="queryParams.workMinutes"
           placeholder="请输入实际工作时长（分钟，由开始/结束时间自动计算）"
@@ -139,7 +139,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="计算所得工资（元）" prop="wageAmount">
+      <el-form-item label="工资(元)" prop="wageAmount">
         <el-input
           v-model="queryParams.wageAmount"
           placeholder="请输入计算所得工资（元）"
@@ -148,7 +148,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="报工照片OSS URL列表 JSON Array<String>（最多10张）" prop="photos">
+      <el-form-item label="照片" prop="photos">
         <el-input
           v-model="queryParams.photos"
           placeholder="请输入报工照片OSS URL列表 JSON Array<String>（最多10张）"
@@ -157,7 +157,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="采集数据 JSON Map<String,Object>（工序配置的采集字段值）" prop="collectData">
+      <el-form-item label="采集数据" prop="collectData">
         <el-input
           v-model="queryParams.collectData"
           placeholder="请输入采集数据 JSON Map<String,Object>（工序配置的采集字段值）"
@@ -166,7 +166,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="自定义字段 JSON Map<String,Object>" prop="customFields">
+      <el-form-item label="自定义字段" prop="customFields">
         <el-input
           v-model="queryParams.customFields"
           placeholder="请输入自定义字段 JSON Map<String,Object>"
@@ -175,7 +175,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="审批状态：0待审批 1已通过 2已驳回" prop="status">
+      <el-form-item label="审批状态" prop="status">
         <el-select
           v-model="queryParams.status"
           placeholder="请选择审批状态：0待审批 1已通过 2已驳回"
@@ -185,7 +185,7 @@
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="审批人用户ID" prop="approveUserId">
+      <el-form-item label="审批人ID" prop="approveUserId">
         <el-input
           v-model="queryParams.approveUserId"
           placeholder="请输入审批人用户ID"
@@ -205,7 +205,7 @@
           class="!w-220px"
         />
       </el-form-item>
-      <el-form-item label="审批备注（驳回原因）" prop="approveRemark">
+      <el-form-item label="审批备注" prop="approveRemark">
         <el-input
           v-model="queryParams.approveRemark"
           placeholder="请输入审批备注（驳回原因）"
@@ -223,7 +223,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="创建时间（提交时间）" prop="createTime">
+      <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -235,109 +235,69 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
-        <el-button
-          type="primary"
-          plain
-          @click="openForm('create')"
-          v-hasPermi="['mes:record:create']"
-        >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
-        </el-button>
-        <el-button
-          type="success"
-          plain
-          @click="handleExport"
-          :loading="exportLoading"
-          v-hasPermi="['mes:record:export']"
-        >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
-        </el-button>
+        <ql-button
+          :btnType="'search'"
+          :showType="'primary'"
+          :text="'搜索'"
+          @handle-click="handleQuery"
+        />
+        <ql-button
+          :btnType="'reset'"
+          :showType="'info'"
+          :plain="true"
+          :text="'重置'"
+          @handle-click="resetQuery"
+        />
       </el-form-item>
     </el-form>
   </ContentWrap>
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="任务ID，关联 mes_task.id" align="center" prop="taskId" />
-      <el-table-column label="工单ID（冗余，加速查询）" align="center" prop="workOrderId" />
-      <el-table-column label="工序ID（冗余）" align="center" prop="procedureId" />
-      <el-table-column label="工序名称（快照）" align="center" prop="procedureName" />
-      <el-table-column label="报工人用户ID" align="center" prop="userId" />
-      <el-table-column label="报工人姓名（快照）" align="center" prop="userName" />
-      <el-table-column label="计价方式：1计件 2计时 3混合" align="center" prop="pricingType" />
-      <el-table-column label="原始报工数（工人填写，配比换算前）" align="center" prop="reportQty" />
-      <el-table-column label="良品数（= report_qty × report_ratio）" align="center" prop="goodQty" />
-      <el-table-column label="不良品数" align="center" prop="defectQty" />
-      <el-table-column label="不良品明细 JSON Array<{itemId,itemName,qty}>" align="center" prop="defectDetail" />
-      <el-table-column
-        label="报工开始时间（计时工序必填）"
-        align="center"
-        prop="startTime"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column
-        label="报工结束时间（计时工序必填）"
-        align="center"
-        prop="endTime"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column label="实际工作时长（分钟，由开始/结束时间自动计算）" align="center" prop="workMinutes" />
-      <el-table-column label="计算所得工资（元）" align="center" prop="wageAmount" />
-      <el-table-column label="报工照片OSS URL列表 JSON Array<String>（最多10张）" align="center" prop="photos" />
-      <el-table-column label="采集数据 JSON Map<String,Object>（工序配置的采集字段值）" align="center" prop="collectData" />
-      <el-table-column label="自定义字段 JSON Map<String,Object>" align="center" prop="customFields" />
-      <el-table-column label="审批状态：0待审批 1已通过 2已驳回" align="center" prop="status" />
-      <el-table-column label="审批人用户ID" align="center" prop="approveUserId" />
-      <el-table-column
-        label="审批时间"
-        align="center"
-        prop="approveTime"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column label="审批备注（驳回原因）" align="center" prop="approveRemark" />
-      <el-table-column label="报工备注" align="center" prop="remark" />
-      <el-table-column
-        label="创建时间（提交时间）"
-        align="center"
-        prop="createTime"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column label="操作" align="center" min-width="120px">
-        <template #default="scope">
-          <el-button
-            link
-            type="primary"
-            @click="openForm('update', scope.row.id)"
-            v-hasPermi="['mes:record:update']"
-          >
-            编辑
-          </el-button>
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['mes:record:delete']"
-          >
-            删除
-          </el-button>
-        </template>
-      </el-table-column>
-    </el-table>
-    <!-- 分页 -->
-    <Pagination
-      :total="total"
-      v-model:page="queryParams.pageNo"
-      v-model:limit="queryParams.pageSize"
-      @pagination="getList"
-    />
+    <ql-table2
+      :data="tableData"
+      :tableColumn="tableColumn"
+      :tableConfig="tableConfig"
+      @change-page="changePage"
+    >
+      <template #btnSlot>
+        <ql-button
+          :btnType="'add'"
+          :showType="'primary'"
+          :strokeWidth="'5'"
+          :text="'新增'"
+          @handle-click="openForm('create')"
+          v-hasPermi="['mes:record:create']"
+        />
+        <ql-button
+          :btnType="'export'"
+          :showType="'info'"
+          :plain="true"
+          :text="'导出'"
+          @handle-click="handleExport"
+          :loading="exportLoading"
+          v-hasPermi="['mes:record:export']"
+        />
+      </template>
+      <template #operate="{ scope }">
+        <ql-button
+          :btnType="'linkedit'"
+          :isLink="true"
+          :showType="'primary'"
+          :linkText="'编辑'"
+          @handle-click="openForm('update', scope.id)"
+          v-hasPermi="['mes:record:update']"
+        />
+        <ql-button
+          :btnType="'linkdelete'"
+          :isLink="true"
+          :showType="'primary'"
+          :linkText="'删除'"
+          @handle-click="handleDelete(scope.id)"
+          v-hasPermi="['mes:record:delete']"
+        />
+      </template>
+    </ql-table2>
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
@@ -357,8 +317,8 @@ const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 
 const loading = ref(true) // 列表的加载中
-const list = ref<RecordVO[]>([]) // 列表的数据
-const total = ref(0) // 列表的总页数
+const tableData = ref<RecordVO[]>([]) // 列表的数据
+const total = ref(0) // 列表的总条数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -390,16 +350,61 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 
+// 列表显示列
+const tableColumn = ref([
+  { label: '工单ID', prop: 'workOrderId', minWidth: '120' },
+  { label: '工序名称', prop: 'procedureName', minWidth: '150' },
+  { label: '报工人', prop: 'userName', minWidth: '140' },
+  { label: '计价方式', prop: 'pricingType', minWidth: '100' },
+  { label: '原始报工数', prop: 'reportQty', minWidth: '120' },
+  { label: '良品数', prop: 'goodQty', minWidth: '100' },
+  { label: '不良数', prop: 'defectQty', minWidth: '100' },
+  { label: '开始时间', prop: 'startTime', formatter: dateFormatter, minWidth: '160' },
+  { label: '结束时间', prop: 'endTime', formatter: dateFormatter, minWidth: '160' },
+  { label: '工时(分钟)', prop: 'workMinutes', minWidth: '100' },
+  { label: '工资(元)', prop: 'wageAmount', minWidth: '100' },
+  { label: '审批状态', prop: 'status', minWidth: '100' },
+  { label: '审批人', prop: 'approveUserId', minWidth: '100' },
+  { label: '审批时间', prop: 'approveTime', formatter: dateFormatter, minWidth: '160' },
+  { label: '备注', prop: 'remark', minWidth: '200' },
+  { label: '创建时间', prop: 'createTime', formatter: dateFormatter, minWidth: '180' },
+  { fixed: 'right', label: '操作', slot: 'operate', minWidth: '180' }
+])
+
+// 列表配置
+const tableConfig = ref({
+  btnSlot: 'btnSlot',
+  isCanFilter: true,
+  isCanSelect: false,
+  loading,
+  isPage: true,
+  total,
+  apiKey: 'mes-record',
+  pageNo: queryParams.pageNo,
+  pageSize: queryParams.pageSize
+})
+
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
   try {
     const data = await RecordApi.getRecordPage(queryParams)
-    list.value = data.list
+    tableData.value = data.list
     total.value = data.total
   } finally {
     loading.value = false
   }
+}
+
+// 翻页
+const changePage = (attr, num) => {
+  if (attr === '1') {
+    queryParams.pageNo = num
+  } else {
+    queryParams.pageNo = 1
+    queryParams.pageSize = num
+  }
+  getList()
 }
 
 /** 搜索按钮操作 */

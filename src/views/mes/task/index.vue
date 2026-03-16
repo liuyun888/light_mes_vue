@@ -166,68 +166,50 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="工单ID，关联 mes_work_order.id" align="center" prop="workOrderId" />
-      <el-table-column label="工序ID，关联 mes_procedure.id" align="center" prop="procedureId" />
-      <el-table-column label="工序名称（快照，创建时固化）" align="center" prop="procedureName" />
-      <el-table-column label="工序顺序，从1开始" align="center" prop="seq" />
-      <el-table-column label="任务状态：0未开始 1执行中 2已结束" align="center" prop="status" />
-      <el-table-column label="计价方式（冗余自工序）：1计件 2计时 3混合" align="center" prop="pricingType" />
-      <el-table-column label="计划数量（继承自工艺路线或工单）" align="center" prop="planQty" />
-      <el-table-column label="累计良品数（报工汇总）" align="center" prop="goodQty" />
-      <el-table-column label="累计不良品数（报工汇总）" align="center" prop="defectQty" />
-      <el-table-column label="报工数配比（继承自工序）" align="center" prop="reportRatio" />
-      <el-table-column label="分配人员ID列表 JSON Array<Long>" align="center" prop="assigneeIds" />
-      <el-table-column
-        label="计划开始时间"
-        align="center"
-        prop="planStart"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column
-        label="计划结束时间"
-        align="center"
-        prop="planEnd"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column
-        label="创建时间"
-        align="center"
-        prop="createTime"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column label="操作" align="center" min-width="120px">
-        <template #default="scope">
-          <el-button
-            link
-            type="primary"
-            @click="openForm('update', scope.row.id)"
-            v-hasPermi="['mes:task:update']"
-          >
-            编辑
-          </el-button>
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['mes:task:delete']"
-          >
-            删除
-          </el-button>
-        </template>
-      </el-table-column>
-    </el-table>
-    <!-- 分页 -->
-    <Pagination
-      :total="total"
-      v-model:page="queryParams.pageNo"
-      v-model:limit="queryParams.pageSize"
-      @pagination="getList"
-    />
+    <ql-table2
+      :data="tableData"
+      :tableColumn="tableColumn"
+      :tableConfig="tableConfig"
+      @change-page="changePage"
+    >
+      <template #btnSlot>
+        <ql-button
+          :btnType="'add'"
+          :showType="'primary'"
+          :strokeWidth="'5'"
+          :text="'新增'"
+          @handle-click="openForm('create')"
+          v-hasPermi="['mes:task:create']"
+        />
+        <ql-button
+          :btnType="'export'"
+          :showType="'info'"
+          :plain="true"
+          :text="'导出'"
+          @handle-click="handleExport"
+          :loading="exportLoading"
+          v-hasPermi="['mes:task:export']"
+        />
+      </template>
+      <template #operate="{ scope }">
+        <ql-button
+          :btnType="'linkedit'"
+          :isLink="true"
+          :showType="'primary'"
+          :linkText="'编辑'"
+          @handle-click="openForm('update', scope.id)"
+          v-hasPermi="['mes:task:update']"
+        />
+        <ql-button
+          :btnType="'linkdelete'"
+          :isLink="true"
+          :showType="'primary'"
+          :linkText="'删除'"
+          @handle-click="handleDelete(scope.id)"
+          v-hasPermi="['mes:task:delete']"
+        />
+      </template>
+    </ql-table2>
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
@@ -247,8 +229,8 @@ const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 
 const loading = ref(true) // 列表的加载中
-const list = ref<TaskVO[]>([]) // 列表的数据
-const total = ref(0) // 列表的总页数
+const tableData = ref<TaskVO[]>([]) // 列表的数据
+const total = ref(0) // 列表的总条数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -272,16 +254,57 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 
+// 列表显示列
+const tableColumn = ref([
+  { label: '工单ID', prop: 'workOrderId', minWidth: '120' },
+  { label: '工序名称', prop: 'procedureName', minWidth: '150' },
+  { label: '顺序', prop: 'seq', minWidth: '80' },
+  { label: '状态', prop: 'status', minWidth: '100' },
+  { label: '计价方式', prop: 'pricingType', minWidth: '100' },
+  { label: '计划数量', prop: 'planQty', minWidth: '100' },
+  { label: '良品数', prop: 'goodQty', minWidth: '100' },
+  { label: '不良数', prop: 'defectQty', minWidth: '100' },
+  { label: '报工配比', prop: 'reportRatio', minWidth: '100' },
+  { label: '计划开始', prop: 'planStart', formatter: dateFormatter, minWidth: '160' },
+  { label: '计划结束', prop: 'planEnd', formatter: dateFormatter, minWidth: '160' },
+  { label: '创建时间', prop: 'createTime', formatter: dateFormatter, minWidth: '180' },
+  { fixed: 'right', label: '操作', slot: 'operate', minWidth: '180' }
+])
+
+// 列表配置
+const tableConfig = ref({
+  btnSlot: 'btnSlot',
+  isCanFilter: true,
+  isCanSelect: false,
+  loading,
+  isPage: true,
+  total,
+  apiKey: 'mes-task',
+  pageNo: queryParams.pageNo,
+  pageSize: queryParams.pageSize
+})
+
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
   try {
     const data = await TaskApi.getTaskPage(queryParams)
-    list.value = data.list
+    tableData.value = data.list
     total.value = data.total
   } finally {
     loading.value = false
   }
+}
+
+// 翻页
+const changePage = (attr, num) => {
+  if (attr === '1') {
+    queryParams.pageNo = num
+  } else {
+    queryParams.pageNo = 1
+    queryParams.pageSize = num
+  }
+  getList()
 }
 
 /** 搜索按钮操作 */

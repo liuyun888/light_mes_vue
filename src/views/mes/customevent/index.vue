@@ -8,7 +8,7 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="事件规则名称" prop="name">
+      <el-form-item label="规则名称" prop="name">
         <el-input
           v-model="queryParams.name"
           placeholder="请输入事件规则名称"
@@ -17,7 +17,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="状态：0停用 1启用" prop="status">
+      <el-form-item label="状态" prop="status">
         <el-select
           v-model="queryParams.status"
           placeholder="请选择状态：0停用 1启用"
@@ -27,7 +27,7 @@
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="触发表单类型：task / record" prop="triggerForm">
+      <el-form-item label="触发表单" prop="triggerForm">
         <el-input
           v-model="queryParams.triggerForm"
           placeholder="请输入触发表单类型：task / record"
@@ -36,7 +36,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="触发条件 JSON Array，如：[{field,op,value}]" prop="triggerCondition">
+      <el-form-item label="触发条件" prop="triggerCondition">
         <el-input
           v-model="queryParams.triggerCondition"
           placeholder="请输入触发条件 JSON Array，如：[{field,op,value}]"
@@ -45,7 +45,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="执行表单类型：task / work_order" prop="execForm">
+      <el-form-item label="执行表单" prop="execForm">
         <el-input
           v-model="queryParams.execForm"
           placeholder="请输入执行表单类型：task / work_order"
@@ -54,7 +54,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="执行动作：start_task / finish_task / finish_work_order" prop="execAction">
+      <el-form-item label="执行动作" prop="execAction">
         <el-input
           v-model="queryParams.execAction"
           placeholder="请输入执行动作：start_task / finish_task / finish_work_order"
@@ -63,7 +63,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="执行过滤：current_order / next_procedure" prop="execFilter">
+      <el-form-item label="执行过滤" prop="execFilter">
         <el-input
           v-model="queryParams.execFilter"
           placeholder="请输入执行过滤：current_order / next_procedure"
@@ -72,7 +72,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="规则排序（数字小优先）" prop="sort">
+      <el-form-item label="排序" prop="sort">
         <el-input
           v-model="queryParams.sort"
           placeholder="请输入规则排序（数字小优先）"
@@ -93,76 +93,69 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
-        <el-button
-          type="primary"
-          plain
-          @click="openForm('create')"
-          v-hasPermi="['mes:custom-event:create']"
-        >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
-        </el-button>
-        <el-button
-          type="success"
-          plain
-          @click="handleExport"
-          :loading="exportLoading"
-          v-hasPermi="['mes:custom-event:export']"
-        >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
-        </el-button>
+        <ql-button
+          :btnType="'search'"
+          :showType="'primary'"
+          :text="'搜索'"
+          @handle-click="handleQuery"
+        />
+        <ql-button
+          :btnType="'reset'"
+          :showType="'info'"
+          :plain="true"
+          :text="'重置'"
+          @handle-click="resetQuery"
+        />
       </el-form-item>
     </el-form>
   </ContentWrap>
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="事件规则名称" align="center" prop="name" />
-      <el-table-column label="状态：0停用 1启用" align="center" prop="status" />
-      <el-table-column label="触发表单类型：task / record" align="center" prop="triggerForm" />
-      <el-table-column label="触发条件 JSON Array，如：[{field,op,value}]" align="center" prop="triggerCondition" />
-      <el-table-column label="执行表单类型：task / work_order" align="center" prop="execForm" />
-      <el-table-column label="执行动作：start_task / finish_task / finish_work_order" align="center" prop="execAction" />
-      <el-table-column label="执行过滤：current_order / next_procedure" align="center" prop="execFilter" />
-      <el-table-column label="规则排序（数字小优先）" align="center" prop="sort" />
-      <el-table-column
-        label="创建时间"
-        align="center"
-        prop="createTime"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column label="操作" align="center" min-width="120px">
-        <template #default="scope">
-          <el-button
-            link
-            type="primary"
-            @click="openForm('update', scope.row.id)"
-            v-hasPermi="['mes:custom-event:update']"
-          >
-            编辑
-          </el-button>
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['mes:custom-event:delete']"
-          >
-            删除
-          </el-button>
-        </template>
-      </el-table-column>
-    </el-table>
-    <!-- 分页 -->
-    <Pagination
-      :total="total"
-      v-model:page="queryParams.pageNo"
-      v-model:limit="queryParams.pageSize"
-      @pagination="getList"
-    />
+    <ql-table2
+      :data="tableData"
+      :tableColumn="tableColumn"
+      :tableConfig="tableConfig"
+      @change-page="changePage"
+    >
+      <template #btnSlot>
+        <ql-button
+          :btnType="'add'"
+          :showType="'primary'"
+          :strokeWidth="'5'"
+          :text="'新增'"
+          @handle-click="openForm('create')"
+          v-hasPermi="['mes:custom-event:create']"
+        />
+        <ql-button
+          :btnType="'export'"
+          :showType="'info'"
+          :plain="true"
+          :text="'导出'"
+          @handle-click="handleExport"
+          :loading="exportLoading"
+          v-hasPermi="['mes:custom-event:export']"
+        />
+      </template>
+      <template #operate="{ scope }">
+        <ql-button
+          :btnType="'linkedit'"
+          :isLink="true"
+          :showType="'primary'"
+          :linkText="'编辑'"
+          @handle-click="openForm('update', scope.id)"
+          v-hasPermi="['mes:custom-event:update']"
+        />
+        <ql-button
+          :btnType="'linkdelete'"
+          :isLink="true"
+          :showType="'danger'"
+          :linkText="'删除'"
+          @handle-click="handleDelete(scope.id)"
+          v-hasPermi="['mes:custom-event:delete']"
+        />
+      </template>
+    </ql-table2>
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
@@ -182,8 +175,8 @@ const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 
 const loading = ref(true) // 列表的加载中
-const list = ref<CustomEventVO[]>([]) // 列表的数据
-const total = ref(0) // 列表的总页数
+const tableData = ref<CustomEventVO[]>([]) // 列表的数据
+const total = ref(0) // 列表的总条数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -200,12 +193,39 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 
+// 列表显示列
+const tableColumn = ref([
+  { label: 'ID', prop: 'id', minWidth: '80', align: 'center' },
+  { label: '规则名称', prop: 'name', minWidth: '150', align: 'center' },
+  { label: '状态', prop: 'status', minWidth: '80', align: 'center' },
+  { label: '触发表单', prop: 'triggerForm', minWidth: '120', align: 'center' },
+  { label: '执行表单', prop: 'execForm', minWidth: '120', align: 'center' },
+  { label: '执行动作', prop: 'execAction', minWidth: '160', align: 'center' },
+  { label: '执行过滤', prop: 'execFilter', minWidth: '140', align: 'center' },
+  { label: '排序', prop: 'sort', minWidth: '80', align: 'center' },
+  { label: '创建时间', prop: 'createTime', formatter: dateFormatter, minWidth: '180', align: 'center' },
+  { fixed: 'right', label: '操作', slot: 'operate', minWidth: '150', align: 'center' }
+])
+
+// 列表配置
+const tableConfig = ref({
+  btnSlot: 'btnSlot',
+  isCanFilter: true,
+  isCanSelect: false,
+  loading,
+  isPage: true,
+  total,
+  apiKey: 'mes-customevent',
+  pageNo: queryParams.pageNo,
+  pageSize: queryParams.pageSize
+})
+
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
   try {
     const data = await CustomEventApi.getCustomEventPage(queryParams)
-    list.value = data.list
+    tableData.value = data.list
     total.value = data.total
   } finally {
     loading.value = false

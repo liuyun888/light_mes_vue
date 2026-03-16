@@ -8,7 +8,11 @@
       v-loading="formLoading"
     >
       <el-form-item label="产品编号（创建后不可修改）" prop="code">
-        <el-input v-model="formData.code" placeholder="请输入产品编号（创建后不可修改）" />
+        <el-input
+          v-model="formData.code"
+          placeholder="请输入产品编号（创建后不可修改）"
+          :disabled="formType === 'update'"
+        />
       </el-form-item>
       <el-form-item label="产品名称" prop="name">
         <el-input v-model="formData.name" placeholder="请输入产品名称" />
@@ -16,14 +20,33 @@
       <el-form-item label="规格型号" prop="spec">
         <el-input v-model="formData.spec" placeholder="请输入规格型号" />
       </el-form-item>
-      <el-form-item label="计量单位ID，关联 mes_unit.id" prop="unitId">
-        <el-input v-model="formData.unitId" placeholder="请输入计量单位ID，关联 mes_unit.id" />
+      <el-form-item label="计量单位" prop="unitId">
+        <el-select v-model="formData.unitId" placeholder="请选择计量单位" clearable class="w-100%">
+          <el-option
+            v-for="item in unitOptions"
+            :key="item.id"
+            :label="item.name"
+            :value="item.id"
+          />
+        </el-select>
       </el-form-item>
-      <el-form-item label="默认工艺路线ID，关联 mes_route.id" prop="defaultRouteId">
-        <el-input v-model="formData.defaultRouteId" placeholder="请输入默认工艺路线ID，关联 mes_route.id" />
+      <el-form-item label="默认工艺路线" prop="defaultRouteId">
+        <el-select
+          v-model="formData.defaultRouteId"
+          placeholder="请选择默认工艺路线"
+          clearable
+          class="w-100%"
+        >
+          <el-option
+            v-for="item in routeOptions"
+            :key="item.id"
+            :label="item.name"
+            :value="item.id"
+          />
+        </el-select>
       </el-form-item>
-      <el-form-item label="当前库存数量（由入库/出库自动维护）" prop="stockQty">
-        <el-input v-model="formData.stockQty" placeholder="请输入当前库存数量（由入库/出库自动维护）" />
+      <el-form-item v-if="formType === 'update'" label="当前库存">
+        <el-input v-model="formData.stockQty" disabled />
       </el-form-item>
       <el-form-item label="库存预警数量，低于该值时报警" prop="stockWarnQty">
         <el-input v-model="formData.stockWarnQty" placeholder="请输入库存预警数量，低于该值时报警" />
@@ -43,6 +66,8 @@
 </template>
 <script setup lang="ts">
 import { ProductApi, ProductVO } from '@/api/mes/product'
+import { UnitApi, UnitSimpleVO } from '@/api/mes/unit'
+import { RouteApi, RouteVO } from '@/api/mes/route'
 
 /** 产品定义 表单 */
 defineOptions({ name: 'ProductForm' })
@@ -69,9 +94,18 @@ const formData = ref({
 const formRules = reactive({
   code: [{ required: true, message: '产品编号（创建后不可修改）不能为空', trigger: 'blur' }],
   name: [{ required: true, message: '产品名称不能为空', trigger: 'blur' }],
-  stockQty: [{ required: true, message: '当前库存数量（由入库/出库自动维护）不能为空', trigger: 'blur' }]
+  unitId: [{ required: false, message: '请选择计量单位', trigger: 'change' }]
 })
 const formRef = ref() // 表单 Ref
+
+// 下拉选项
+const unitOptions = ref<UnitSimpleVO[]>([])
+const routeOptions = ref<RouteVO[]>([])
+
+const loadOptions = async () => {
+  unitOptions.value = await UnitApi.getSimpleUnitList()
+  routeOptions.value = await RouteApi.getSimpleRouteList()
+}
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
@@ -79,6 +113,7 @@ const open = async (type: string, id?: number) => {
   dialogTitle.value = t('action.' + type)
   formType.value = type
   resetForm()
+  await loadOptions()
   // 修改时，设置数据
   if (id) {
     formLoading.value = true

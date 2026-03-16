@@ -7,6 +7,12 @@ export interface UnitVO {
   remark: string // 备注
 }
 
+// 下拉用简要 VO
+export interface UnitSimpleVO {
+  id: number
+  name: string
+}
+
 // 计量单位 API
 export const UnitApi = {
   // 查询计量单位分页
@@ -32,6 +38,11 @@ export const UnitApi = {
   // 删除计量单位
   deleteUnit: async (id: number) => {
     return await request.delete({ url: `/mes/unit/delete?id=` + id })
+  },
+
+  // 全量计量单位（下拉）
+  getSimpleUnitList: async () => {
+    return await request.get({ url: `/mes/unit/list-all-simple` })
   },
 
   // 导出计量单位 Excel

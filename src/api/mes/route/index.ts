@@ -34,6 +34,13 @@ export const RouteApi = {
     return await request.delete({ url: `/mes/route/delete?id=` + id })
   },
 
+  // 简单工艺路线列表（用于下拉），这里复用分页接口取一大页
+  getSimpleRouteList: async () => {
+    const params = { pageNo: 1, pageSize: 1000 }
+    const data = await request.get({ url: `/mes/route/page`, params })
+    return data.list as RouteVO[]
+  },
+
   // 导出工艺路线 Excel
   exportRoute: async (params) => {
     return await request.download({ url: `/mes/route/export-excel`, params })

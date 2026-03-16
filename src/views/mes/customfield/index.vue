@@ -8,7 +8,7 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="业务类型：1产品 2工序 3工单 4报工 5用户" prop="bizType">
+      <el-form-item label="业务类型" prop="bizType">
         <el-select
           v-model="queryParams.bizType"
           placeholder="请选择业务类型：1产品 2工序 3工单 4报工 5用户"
@@ -18,7 +18,7 @@
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="字段Key（英文，同租户同bizType下唯一，代码引用用）" prop="fieldKey">
+      <el-form-item label="字段Key" prop="fieldKey">
         <el-input
           v-model="queryParams.fieldKey"
           placeholder="请输入字段Key（英文，同租户同bizType下唯一，代码引用用）"
@@ -27,7 +27,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="字段显示名称" prop="fieldName">
+      <el-form-item label="字段名称" prop="fieldName">
         <el-input
           v-model="queryParams.fieldName"
           placeholder="请输入字段显示名称"
@@ -36,7 +36,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="字段类型：1文本 2数字 3时间 4拍照 5单选 6复选 7公式 8关联对象 9关联属性" prop="fieldType">
+      <el-form-item label="字段类型" prop="fieldType">
         <el-select
           v-model="queryParams.fieldType"
           placeholder="请选择字段类型：1文本 2数字 3时间 4拍照 5单选 6复选 7公式 8关联对象 9关联属性"
@@ -46,7 +46,7 @@
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="是否必填：0否 1是" prop="required">
+      <el-form-item label="是否必填" prop="required">
         <el-select
           v-model="queryParams.required"
           placeholder="请选择是否必填：0否 1是"
@@ -56,7 +56,7 @@
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="选项列表（type=5/6时必填）JSON Array<String>" prop="options">
+      <el-form-item label="选项列表" prop="options">
         <el-input
           v-model="queryParams.options"
           placeholder="请输入选项列表（type=5/6时必填）JSON Array<String>"
@@ -65,7 +65,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="公式表达式（type=7时填写）" prop="formula">
+      <el-form-item label="公式表达式" prop="formula">
         <el-input
           v-model="queryParams.formula"
           placeholder="请输入公式表达式（type=7时填写）"
@@ -74,7 +74,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="关联对象业务类型（type=8时必填）" prop="refBizType">
+      <el-form-item label="关联对象类型" prop="refBizType">
         <el-select
           v-model="queryParams.refBizType"
           placeholder="请选择关联对象业务类型（type=8时必填）"
@@ -84,7 +84,7 @@
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="关联属性字段Key（type=9时必填）" prop="refField">
+      <el-form-item label="关联字段Key" prop="refField">
         <el-input
           v-model="queryParams.refField"
           placeholder="请输入关联属性字段Key（type=9时必填）"
@@ -123,79 +123,69 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
-        <el-button
-          type="primary"
-          plain
-          @click="openForm('create')"
-          v-hasPermi="['mes:custom-field:create']"
-        >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
-        </el-button>
-        <el-button
-          type="success"
-          plain
-          @click="handleExport"
-          :loading="exportLoading"
-          v-hasPermi="['mes:custom-field:export']"
-        >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
-        </el-button>
+        <ql-button
+          :btnType="'search'"
+          :showType="'primary'"
+          :text="'搜索'"
+          @handle-click="handleQuery"
+        />
+        <ql-button
+          :btnType="'reset'"
+          :showType="'info'"
+          :plain="true"
+          :text="'重置'"
+          @handle-click="resetQuery"
+        />
       </el-form-item>
     </el-form>
   </ContentWrap>
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="业务类型：1产品 2工序 3工单 4报工 5用户" align="center" prop="bizType" />
-      <el-table-column label="字段Key（英文，同租户同bizType下唯一，代码引用用）" align="center" prop="fieldKey" />
-      <el-table-column label="字段显示名称" align="center" prop="fieldName" />
-      <el-table-column label="字段类型：1文本 2数字 3时间 4拍照 5单选 6复选 7公式 8关联对象 9关联属性" align="center" prop="fieldType" />
-      <el-table-column label="是否必填：0否 1是" align="center" prop="required" />
-      <el-table-column label="选项列表（type=5/6时必填）JSON Array<String>" align="center" prop="options" />
-      <el-table-column label="公式表达式（type=7时填写）" align="center" prop="formula" />
-      <el-table-column label="关联对象业务类型（type=8时必填）" align="center" prop="refBizType" />
-      <el-table-column label="关联属性字段Key（type=9时必填）" align="center" prop="refField" />
-      <el-table-column label="显示排序" align="center" prop="sort" />
-      <el-table-column label="备注" align="center" prop="remark" />
-      <el-table-column
-        label="创建时间"
-        align="center"
-        prop="createTime"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column label="操作" align="center" min-width="120px">
-        <template #default="scope">
-          <el-button
-            link
-            type="primary"
-            @click="openForm('update', scope.row.id)"
-            v-hasPermi="['mes:custom-field:update']"
-          >
-            编辑
-          </el-button>
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['mes:custom-field:delete']"
-          >
-            删除
-          </el-button>
-        </template>
-      </el-table-column>
-    </el-table>
-    <!-- 分页 -->
-    <Pagination
-      :total="total"
-      v-model:page="queryParams.pageNo"
-      v-model:limit="queryParams.pageSize"
-      @pagination="getList"
-    />
+    <ql-table2
+      :data="tableData"
+      :tableColumn="tableColumn"
+      :tableConfig="tableConfig"
+      @change-page="changePage"
+    >
+      <template #btnSlot>
+        <ql-button
+          :btnType="'add'"
+          :showType="'primary'"
+          :strokeWidth="'5'"
+          :text="'新增'"
+          @handle-click="openForm('create')"
+          v-hasPermi="['mes:custom-field:create']"
+        />
+        <ql-button
+          :btnType="'export'"
+          :showType="'info'"
+          :plain="true"
+          :text="'导出'"
+          @handle-click="handleExport"
+          :loading="exportLoading"
+          v-hasPermi="['mes:custom-field:export']"
+        />
+      </template>
+      <template #operate="{ scope }">
+        <ql-button
+          :btnType="'linkedit'"
+          :isLink="true"
+          :showType="'primary'"
+          :linkText="'编辑'"
+          @handle-click="openForm('update', scope.id)"
+          v-hasPermi="['mes:custom-field:update']"
+        />
+        <ql-button
+          :btnType="'linkdelete'"
+          :isLink="true"
+          :showType="'danger'"
+          :linkText="'删除'"
+          @handle-click="handleDelete(scope.id)"
+          v-hasPermi="['mes:custom-field:delete']"
+        />
+      </template>
+    </ql-table2>
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
@@ -215,8 +205,8 @@ const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 
 const loading = ref(true) // 列表的加载中
-const list = ref<CustomFieldVO[]>([]) // 列表的数据
-const total = ref(0) // 列表的总页数
+const tableData = ref<CustomFieldVO[]>([]) // 列表的数据
+const total = ref(0) // 列表的总条数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -236,12 +226,43 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 
+// 列表显示列
+const tableColumn = ref([
+  { label: 'ID', prop: 'id', minWidth: '80', align: 'center' },
+  { label: '业务类型', prop: 'bizType', minWidth: '120', align: 'center' },
+  { label: '字段Key', prop: 'fieldKey', minWidth: '140', align: 'center' },
+  { label: '字段名称', prop: 'fieldName', minWidth: '140', align: 'center' },
+  { label: '字段类型', prop: 'fieldType', minWidth: '140', align: 'center' },
+  { label: '是否必填', prop: 'required', minWidth: '100', align: 'center' },
+  { label: '选项列表', prop: 'options', minWidth: '180', align: 'center' },
+  { label: '公式表达式', prop: 'formula', minWidth: '160', align: 'center' },
+  { label: '关联对象类型', prop: 'refBizType', minWidth: '140', align: 'center' },
+  { label: '关联字段Key', prop: 'refField', minWidth: '140', align: 'center' },
+  { label: '显示排序', prop: 'sort', minWidth: '100', align: 'center' },
+  { label: '备注', prop: 'remark', minWidth: '180', align: 'center' },
+  { label: '创建时间', prop: 'createTime', formatter: dateFormatter, minWidth: '180', align: 'center' },
+  { fixed: 'right', label: '操作', slot: 'operate', minWidth: '150', align: 'center' }
+])
+
+// 列表配置
+const tableConfig = ref({
+  btnSlot: 'btnSlot',
+  isCanFilter: true,
+  isCanSelect: false,
+  loading,
+  isPage: true,
+  total,
+  apiKey: 'mes-customfield',
+  pageNo: queryParams.pageNo,
+  pageSize: queryParams.pageSize
+})
+
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
   try {
     const data = await CustomFieldApi.getCustomFieldPage(queryParams)
-    list.value = data.list
+    tableData.value = data.list
     total.value = data.total
   } finally {
     loading.value = false
