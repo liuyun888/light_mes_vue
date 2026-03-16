@@ -53,14 +53,17 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="工单状态：0未开始 1执行中 2已结束 3已取消" prop="status">
+      <el-form-item label="工单状态" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择工单状态：0未开始 1执行中 2已结束 3已取消"
+          placeholder="请选择工单状态"
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="未开始" :value="0" />
+          <el-option label="执行中" :value="1" />
+          <el-option label="已结束" :value="2" />
+          <el-option label="已取消" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item label="计划数量" prop="planQty">
@@ -103,29 +106,30 @@
       <el-form-item label="计划结束时间" prop="planEnd">
         <el-date-picker
           v-model="queryParams.planEnd"
-          value-format="YYYY-MM-DD"
-          type="date"
-          placeholder="选择计划结束时间"
-          clearable
-          class="!w-240px"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          type="daterange"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
+          class="!w-220px"
         />
       </el-form-item>
-      <el-form-item label="实际开始时间（点击"开始"时自动填充）" prop="actualStart">
+      <el-form-item label="实际开始时间（点击开始时自动填充）" prop="actualStart">
         <el-date-picker
           v-model="queryParams.actualStart"
           value-format="YYYY-MM-DD"
           type="date"
-          placeholder="选择实际开始时间（点击"开始"时自动填充）"
+          placeholder="选择实际开始时间"
           clearable
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="实际结束时间（点击"结束"时自动填充）" prop="actualEnd">
+      <el-form-item label="实际结束时间（点击结束时自动填充）" prop="actualEnd">
         <el-date-picker
           v-model="queryParams.actualEnd"
           value-format="YYYY-MM-DD"
           type="date"
-          placeholder="选择实际结束时间（点击"结束"时自动填充）"
+          placeholder="选择实际结束时间"
           clearable
           class="!w-240px"
         />
@@ -229,6 +233,50 @@
           v-hasPermi="['mes:work-order:update']"
         />
         <ql-button
+          v-if="scope.status === 0"
+          :btnType="'linkedit'"
+          :isLink="true"
+          :showType="'primary'"
+          :linkText="'开始'"
+          @handle-click="handleStart(scope.id)"
+          v-hasPermi="['mes:work-order:update']"
+        />
+        <ql-button
+          v-if="scope.status === 1 || scope.status === 2"
+          :btnType="'linkedit'"
+          :isLink="true"
+          :showType="'primary'"
+          :linkText="'撤回'"
+          @handle-click="handleRecall(scope.id)"
+          v-hasPermi="['mes:work-order:update']"
+        />
+        <ql-button
+          v-if="scope.status === 1"
+          :btnType="'linkedit'"
+          :isLink="true"
+          :showType="'primary'"
+          :linkText="'结束'"
+          @handle-click="handleFinish(scope.id)"
+          v-hasPermi="['mes:work-order:update']"
+        />
+        <ql-button
+          v-if="scope.status === 0 || scope.status === 1"
+          :btnType="'linkedit'"
+          :isLink="true"
+          :showType="'warning'"
+          :linkText="'取消'"
+          @handle-click="handleCancel(scope.id)"
+          v-hasPermi="['mes:work-order:update']"
+        />
+        <ql-button
+          :btnType="'linkedit'"
+          :isLink="true"
+          :showType="'primary'"
+          :linkText="'复制'"
+          @handle-click="handleCopy(scope.id)"
+          v-hasPermi="['mes:work-order:create']"
+        />
+        <ql-button
           :btnType="'linkdelete'"
           :isLink="true"
           :showType="'primary'"
@@ -271,14 +319,10 @@ const queryParams = reactive({
   planQty: undefined,
   goodQty: undefined,
   defectQty: undefined,
-  planStart: undefined,
-  planStart: [],
-  planEnd: undefined,
   planEnd: [],
+  planStart: undefined,
   actualStart: undefined,
-  actualStart: [],
   actualEnd: undefined,
-  actualEnd: [],
   qrCodeUrl: undefined,
   customFields: undefined,
   remark: undefined,
@@ -293,7 +337,9 @@ const tableColumn = ref([
   { label: '产品名称', prop: 'productName', minWidth: '150' },
   { label: '产品编号', prop: 'productCode', minWidth: '140' },
   { label: '工艺路线', prop: 'routeId', minWidth: '120' },
-  { label: '状态', prop: 'status', minWidth: '100' },
+  { label: '状态', prop: 'statusName', minWidth: '100' },
+  { label: '进度(%)', prop: 'progressPercent', minWidth: '90' },
+  { label: '超期', prop: 'overdue', minWidth: '70' },
   { label: '计划数量', prop: 'planQty', minWidth: '100' },
   { label: '良品数', prop: 'goodQty', minWidth: '100' },
   { label: '不良数', prop: 'defectQty', minWidth: '100' },
@@ -303,7 +349,7 @@ const tableColumn = ref([
   { label: '实际结束', prop: 'actualEnd', formatter: dateFormatter, minWidth: '160' },
   { label: '备注', prop: 'remark', minWidth: '200' },
   { label: '创建时间', prop: 'createTime', formatter: dateFormatter, minWidth: '180' },
-  { fixed: 'right', label: '操作', slot: 'operate', minWidth: '180' }
+  { fixed: 'right', label: '操作', slot: 'operate', minWidth: '320' }
 ])
 
 // 列表配置
@@ -369,6 +415,51 @@ const handleDelete = async (id: number) => {
     await WorkOrderApi.deleteWorkOrder(id)
     message.success(t('common.delSuccess'))
     // 刷新列表
+    await getList()
+  } catch {}
+}
+
+const handleStart = async (id: number) => {
+  try {
+    await message.confirm('确认开始该工单？')
+    await WorkOrderApi.startWorkOrder(id)
+    message.success('操作成功')
+    await getList()
+  } catch {}
+}
+
+const handleRecall = async (id: number) => {
+  try {
+    await message.confirm('确认撤回该工单？')
+    await WorkOrderApi.recallWorkOrder(id)
+    message.success('操作成功')
+    await getList()
+  } catch {}
+}
+
+const handleFinish = async (id: number) => {
+  try {
+    await message.confirm('确认结束该工单？')
+    await WorkOrderApi.finishWorkOrder(id)
+    message.success('操作成功')
+    await getList()
+  } catch {}
+}
+
+const handleCancel = async (id: number) => {
+  try {
+    await message.confirm('确认取消该工单？取消后不可恢复')
+    await WorkOrderApi.cancelWorkOrder(id)
+    message.success('操作成功')
+    await getList()
+  } catch {}
+}
+
+const handleCopy = async (id: number) => {
+  try {
+    await message.confirm('确认复制该工单？')
+    await WorkOrderApi.copyWorkOrder(id)
+    message.success('复制成功')
     await getList()
   } catch {}
 }

@@ -12,11 +12,17 @@
           <el-radio value="1">请选择字典生成</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="取数维度 JSON Array<String>，如 ["product","procedure","user"]" prop="dimensions">
-        <el-input v-model="formData.dimensions" placeholder="请输入取数维度 JSON Array<String>，如 ["product","procedure","user"]" />
+      <el-form-item label="取数维度 JSON Array&lt;String&gt;，如 [\"product\",\"procedure\",\"user\"]" prop="dimensions">
+        <el-input v-model="formData.dimensions" placeholder="请输入取数维度 JSON Array<String>，如 [\"product\",\"procedure\",\"user\"]" />
       </el-form-item>
-      <el-form-item label="优先级组合 JSON Array<Array<String>>，如 [["product","procedure"],["procedure"]]" prop="priority">
-        <el-input v-model="formData.priority" placeholder="请输入优先级组合 JSON Array<Array<String>>，如 [["product","procedure"],["procedure"]]" />
+      <el-form-item
+        label="优先级组合 JSON Array&lt;Array&lt;String&gt;&gt;，如 [[\"product\",\"procedure\"],[\"procedure\"]]"
+        prop="priority"
+      >
+        <el-input
+          v-model="formData.priority"
+          placeholder="请输入优先级组合 JSON Array<Array<String>>，如 [[\"product\",\"procedure\"],[\"procedure\"]]"
+        />
       </el-form-item>
       <el-form-item label="备注" prop="remark">
         <el-input v-model="formData.remark" placeholder="请输入备注" />

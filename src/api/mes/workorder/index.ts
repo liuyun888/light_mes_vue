@@ -8,6 +8,7 @@ export interface WorkOrderVO {
   productName: string // 产品名称（快照，创建时固化）
   productCode: string // 产品编号（快照，创建时固化）
   routeId: number // 工艺路线ID（快照来源，可为空）
+  procedureIds?: number[] // 手动选择的工序ID列表（与 routeId 二选一）
   status: number // 工单状态：0未开始 1执行中 2已结束 3已取消
   planQty: number // 计划数量
   goodQty: number // 累计良品数（报工汇总）
@@ -46,6 +47,31 @@ export const WorkOrderApi = {
   // 删除生产工单
   deleteWorkOrder: async (id: number) => {
     return await request.delete({ url: `/mes/work-order/delete?id=` + id })
+  },
+
+  // 开始工单
+  startWorkOrder: async (id: number) => {
+    return await request.put({ url: `/mes/work-order/start?id=` + id })
+  },
+
+  // 撤回工单
+  recallWorkOrder: async (id: number) => {
+    return await request.put({ url: `/mes/work-order/recall?id=` + id })
+  },
+
+  // 结束工单
+  finishWorkOrder: async (id: number) => {
+    return await request.put({ url: `/mes/work-order/finish?id=` + id })
+  },
+
+  // 取消工单
+  cancelWorkOrder: async (id: number) => {
+    return await request.put({ url: `/mes/work-order/cancel?id=` + id })
+  },
+
+  // 复制工单
+  copyWorkOrder: async (id: number) => {
+    return await request.post({ url: `/mes/work-order/copy?id=` + id })
   },
 
   // 导出生产工单 Excel

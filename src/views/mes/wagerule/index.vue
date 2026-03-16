@@ -18,19 +18,22 @@
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="取数维度 JSON Array<String>，如 ["product","procedure","user"]" prop="dimensions">
+      <el-form-item label="取数维度 JSON Array&lt;String&gt;，如 [\"product\",\"procedure\",\"user\"]" prop="dimensions">
         <el-input
           v-model="queryParams.dimensions"
-          placeholder="请输入取数维度 JSON Array<String>，如 ["product","procedure","user"]"
+          placeholder="请输入取数维度 JSON Array<String>，如 [\"product\",\"procedure\",\"user\"]"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="优先级组合 JSON Array<Array<String>>，如 [["product","procedure"],["procedure"]]" prop="priority">
+      <el-form-item
+        label="优先级组合 JSON Array&lt;Array&lt;String&gt;&gt;，如 [[\"product\",\"procedure\"],[\"procedure\"]]"
+        prop="priority"
+      >
         <el-input
           v-model="queryParams.priority"
-          placeholder="请输入优先级组合 JSON Array<Array<String>>，如 [["product","procedure"],["procedure"]]"
+          placeholder="请输入优先级组合 JSON Array<Array<String>>，如 [[\"product\",\"procedure\"],[\"procedure\"]]"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -85,8 +88,16 @@
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="主键ID" align="center" prop="id" />
       <el-table-column label="状态：0草稿 1执行中" align="center" prop="status" />
-      <el-table-column label="取数维度 JSON Array<String>，如 ["product","procedure","user"]" align="center" prop="dimensions" />
-      <el-table-column label="优先级组合 JSON Array<Array<String>>，如 [["product","procedure"],["procedure"]]" align="center" prop="priority" />
+      <el-table-column
+        label="取数维度 JSON Array&lt;String&gt;"
+        align="center"
+        prop="dimensions"
+      />
+      <el-table-column
+        label="优先级组合 JSON Array&lt;Array&lt;String&gt;&gt;"
+        align="center"
+        prop="priority"
+      />
       <el-table-column label="备注" align="center" prop="remark" />
       <el-table-column
         label="创建时间"
