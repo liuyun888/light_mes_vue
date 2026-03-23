@@ -232,6 +232,16 @@ const getList = async () => {
   }
 }
 
+const changePage = (attr: string, num: number) => {
+  if (attr === '1') {
+    queryParams.pageNo = num
+  } else {
+    queryParams.pageNo = 1
+    queryParams.pageSize = num
+  }
+  getList()
+}
+
 /** 搜索按钮操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1

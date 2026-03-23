@@ -237,6 +237,35 @@ const remainingRouter: AppRouteRecordRaw[] = [
   },
 
   {
+    path: '/mes-stat',
+    component: Layout,
+    name: 'MesStat',
+    meta: {
+      title: 'MES统计',
+      icon: 'ep:data-analysis'
+    },
+    children: [
+      {
+        path: 'dashboard',
+        component: () => import('@/views/mes/dashboard/index.vue'),
+        name: 'MesDashboard',
+        meta: {
+          title: '生产看板',
+          icon: 'ep:monitor'
+        }
+      },
+      {
+        path: 'report',
+        component: () => import('@/views/mes/report/index.vue'),
+        name: 'MesReport',
+        meta: {
+          title: '统计报表',
+          icon: 'ep:document'
+        }
+      }
+    ]
+  },
+  {
     path: '/:pathMatch(.*)*',
     component: () => import('@/views/Error/404.vue'),
     name: '',

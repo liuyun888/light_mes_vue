@@ -18,13 +18,10 @@
         />
       </el-form-item>
       <el-form-item label="入库类型" prop="inboundType">
-        <el-select
-          v-model="queryParams.inboundType"
-          placeholder="请选择入库类型：1生产入库 2采购入库 3其他入库"
-          clearable
-          class="!w-240px"
-        >
-          <el-option label="请选择字典生成" value="" />
+        <el-select v-model="queryParams.inboundType" placeholder="入库类型" clearable class="!w-240px">
+          <el-option label="生产入库" :value="1" />
+          <el-option label="采购入库" :value="2" />
+          <el-option label="其他入库" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item label="工单ID" prop="workOrderId">
@@ -46,13 +43,10 @@
         />
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <el-select
-          v-model="queryParams.status"
-          placeholder="请选择状态：0待审核 1已审核 2已驳回"
-          clearable
-          class="!w-240px"
-        >
-          <el-option label="请选择字典生成" value="" />
+        <el-select v-model="queryParams.status" placeholder="状态" clearable class="!w-240px">
+          <el-option label="待审核" :value="0" />
+          <el-option label="已审核" :value="1" />
+          <el-option label="已驳回" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item label="总数量" prop="totalQty">
@@ -168,6 +162,25 @@
           v-hasPermi="['mes:inbound-order:update']"
         />
         <ql-button
+          v-if="scope.status === 0"
+          :btnType="'linkedit'"
+          :isLink="true"
+          :showType="'success'"
+          :linkText="'审核'"
+          @handle-click="handleApprove(scope.id)"
+          v-hasPermi="['mes:inbound-order:update']"
+        />
+        <ql-button
+          v-if="scope.status === 0"
+          :btnType="'linkedit'"
+          :isLink="true"
+          :showType="'warning'"
+          :linkText="'驳回'"
+          @handle-click="handleReject(scope.id)"
+          v-hasPermi="['mes:inbound-order:update']"
+        />
+        <ql-button
+          v-if="scope.status !== 1"
           :btnType="'linkdelete'"
           :isLink="true"
           :showType="'danger'"
@@ -184,6 +197,7 @@
 </template>
 
 <script setup lang="ts">
+import { ElMessageBox } from 'element-plus'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { InboundOrderApi, InboundOrderVO } from '@/api/mes/inboundorder'
@@ -223,14 +237,21 @@ const tableColumn = ref([
   { label: '入库类型', prop: 'inboundType', minWidth: '120', align: 'center' },
   { label: '工单ID', prop: 'workOrderId', minWidth: '120', align: 'center' },
   { label: '工单编号', prop: 'workOrderNo', minWidth: '140', align: 'center' },
-  { label: '状态', prop: 'status', minWidth: '100', align: 'center' },
+  {
+    label: '状态',
+    prop: 'status',
+    minWidth: '100',
+    align: 'center',
+    formatter: (_row, _column, v) =>
+      v === 0 ? '待审核' : v === 1 ? '已审核' : v === 2 ? '已驳回' : String(v ?? '-')
+  },
   { label: '总数量', prop: 'totalQty', minWidth: '120', align: 'center' },
   { label: '审核人ID', prop: 'approveUserId', minWidth: '120', align: 'center' },
   { label: '审核时间', prop: 'approveTime', formatter: dateFormatter, minWidth: '180', align: 'center' },
   { label: '审核备注', prop: 'approveRemark', minWidth: '180', align: 'center' },
   { label: '备注', prop: 'remark', minWidth: '180', align: 'center' },
   { label: '创建时间', prop: 'createTime', formatter: dateFormatter, minWidth: '180', align: 'center' },
-  { fixed: 'right', label: '操作', slot: 'operate', minWidth: '150', align: 'center' }
+  { fixed: 'right', label: '操作', slot: 'operate', minWidth: '280', align: 'center' }
 ])
 
 // 列表配置
@@ -274,6 +295,36 @@ const resetQuery = () => {
 const formRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
+}
+
+const handleApprove = async (id: number) => {
+  try {
+    const { value } = await ElMessageBox.prompt('审核备注（可选）', '审核通过入库', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      inputPlaceholder: '选填'
+    })
+    await InboundOrderApi.approveInboundOrder({ id, approveRemark: value })
+    message.success('已审核入库')
+    await getList()
+  } catch (_) {
+    /* cancel */
+  }
+}
+
+const handleReject = async (id: number) => {
+  try {
+    const { value } = await ElMessageBox.prompt('驳回原因（可选）', '驳回入库单', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      inputPlaceholder: '选填'
+    })
+    await InboundOrderApi.rejectInboundOrder({ id, approveRemark: value })
+    message.success('已驳回')
+    await getList()
+  } catch (_) {
+    /* cancel */
+  }
 }
 
 /** 删除按钮操作 */

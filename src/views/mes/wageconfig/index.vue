@@ -233,6 +233,17 @@ const getList = async () => {
   }
 }
 
+// 翻页（ql-table2 必调，未定义会导致页面渲染报错）
+const changePage = (attr: string, num: number) => {
+  if (attr === '1') {
+    queryParams.pageNo = num
+  } else {
+    queryParams.pageNo = 1
+    queryParams.pageSize = num
+  }
+  getList()
+}
+
 /** 搜索按钮操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1

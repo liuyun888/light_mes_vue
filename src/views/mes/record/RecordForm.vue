@@ -1,230 +1,196 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible">
-    <el-form
-      ref="formRef"
-      :model="formData"
-      :rules="formRules"
-      label-width="100px"
-      v-loading="formLoading"
-    >
-      <el-form-item label="任务ID，关联 mes_task.id" prop="taskId">
-        <el-input v-model="formData.taskId" placeholder="请输入任务ID，关联 mes_task.id" />
+  <Dialog :title="dialogTitle" v-model="dialogVisible" width="640px">
+    <el-form ref="formRef" :model="formData" :rules="formRules" label-width="120px" v-loading="formLoading">
+      <template v-if="formType === 'update' && detailMeta.workOrderNo">
+        <el-form-item label="工单号">
+          <el-input v-model="detailMeta.workOrderNo" disabled />
+        </el-form-item>
+        <el-form-item label="工序">
+          <el-input v-model="detailMeta.procedureName" disabled />
+        </el-form-item>
+      </template>
+      <el-form-item label="任务ID" prop="taskId">
+        <el-input-number v-model="formData.taskId" :min="1" :controls="false" class="!w-100%" :disabled="formType === 'update'" />
       </el-form-item>
-      <el-form-item label="工单ID（冗余，加速查询）" prop="workOrderId">
-        <el-input v-model="formData.workOrderId" placeholder="请输入工单ID（冗余，加速查询）" />
-      </el-form-item>
-      <el-form-item label="工序ID（冗余）" prop="procedureId">
-        <el-input v-model="formData.procedureId" placeholder="请输入工序ID（冗余）" />
-      </el-form-item>
-      <el-form-item label="工序名称（快照）" prop="procedureName">
-        <el-input v-model="formData.procedureName" placeholder="请输入工序名称（快照）" />
-      </el-form-item>
-      <el-form-item label="报工人用户ID" prop="userId">
-        <el-input v-model="formData.userId" placeholder="请输入报工人用户ID" />
-      </el-form-item>
-      <el-form-item label="报工人姓名（快照）" prop="userName">
-        <el-input v-model="formData.userName" placeholder="请输入报工人姓名（快照）" />
-      </el-form-item>
-      <el-form-item label="计价方式：1计件 2计时 3混合" prop="pricingType">
-        <el-select v-model="formData.pricingType" placeholder="请选择计价方式：1计件 2计时 3混合">
-          <el-option label="请选择字典生成" value="" />
+      <el-form-item label="报工人" prop="userId">
+        <el-select v-model="formData.userId" filterable placeholder="选择用户" class="!w-100%">
+          <el-option
+            v-for="u in userOptions"
+            :key="u.id"
+            :label="u.nickname + ' (' + u.id + ')'"
+            :value="u.id"
+          />
         </el-select>
       </el-form-item>
-      <el-form-item label="原始报工数（工人填写，配比换算前）" prop="reportQty">
-        <el-input v-model="formData.reportQty" placeholder="请输入原始报工数（工人填写，配比换算前）" />
-      </el-form-item>
-      <el-form-item label="良品数（= report_qty × report_ratio）" prop="goodQty">
-        <el-input v-model="formData.goodQty" placeholder="请输入良品数（= report_qty × report_ratio）" />
+      <el-form-item label="良品(原始)" prop="goodQty">
+        <el-input-number v-model="formData.goodQty" :min="0" :precision="4" class="!w-100%" />
+        <span class="text-12px text-gray-500 ml-8px">配比换算由服务端完成</span>
       </el-form-item>
       <el-form-item label="不良品数" prop="defectQty">
-        <el-input v-model="formData.defectQty" placeholder="请输入不良品数" />
+        <el-input-number v-model="formData.defectQty" :min="0" :precision="4" class="!w-100%" />
       </el-form-item>
-      <el-form-item label="不良品明细 JSON Array<{itemId,itemName,qty}>" prop="defectDetail">
-        <el-input v-model="formData.defectDetail" placeholder="请输入不良品明细 JSON Array<{itemId,itemName,qty}>" />
-      </el-form-item>
-      <el-form-item label="报工开始时间（计时工序必填）" prop="startTime">
+      <el-form-item label="开始时间" prop="startTime">
         <el-date-picker
           v-model="formData.startTime"
-          type="date"
-          value-format="x"
-          placeholder="选择报工开始时间（计时工序必填）"
+          type="datetime"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          class="!w-100%"
+          placeholder="计时/混合可填"
         />
       </el-form-item>
-      <el-form-item label="报工结束时间（计时工序必填）" prop="endTime">
+      <el-form-item label="结束时间" prop="endTime">
         <el-date-picker
           v-model="formData.endTime"
-          type="date"
-          value-format="x"
-          placeholder="选择报工结束时间（计时工序必填）"
+          type="datetime"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          class="!w-100%"
         />
       </el-form-item>
-      <el-form-item label="实际工作时长（分钟，由开始/结束时间自动计算）" prop="workMinutes">
-        <el-input v-model="formData.workMinutes" placeholder="请输入实际工作时长（分钟，由开始/结束时间自动计算）" />
+      <el-form-item label="工资预览">
+        <el-button @click="previewWage" :loading="previewLoading">计算预览</el-button>
+        <span v-if="wagePreview != null" class="ml-12px text-primary">约 {{ wagePreview }} 元</span>
       </el-form-item>
-      <el-form-item label="计算所得工资（元）" prop="wageAmount">
-        <el-input v-model="formData.wageAmount" placeholder="请输入计算所得工资（元）" />
-      </el-form-item>
-      <el-form-item label="报工照片OSS URL列表 JSON Array<String>（最多10张）" prop="photos">
-        <el-input v-model="formData.photos" placeholder="请输入报工照片OSS URL列表 JSON Array<String>（最多10张）" />
-      </el-form-item>
-      <el-form-item label="采集数据 JSON Map<String,Object>（工序配置的采集字段值）" prop="collectData">
-        <el-input v-model="formData.collectData" placeholder="请输入采集数据 JSON Map<String,Object>（工序配置的采集字段值）" />
-      </el-form-item>
-      <el-form-item label="自定义字段 JSON Map<String,Object>" prop="customFields">
-        <el-input v-model="formData.customFields" placeholder="请输入自定义字段 JSON Map<String,Object>" />
-      </el-form-item>
-      <el-form-item label="审批状态：0待审批 1已通过 2已驳回" prop="status">
-        <el-radio-group v-model="formData.status">
-          <el-radio value="1">请选择字典生成</el-radio>
-        </el-radio-group>
-      </el-form-item>
-      <el-form-item label="审批人用户ID" prop="approveUserId">
-        <el-input v-model="formData.approveUserId" placeholder="请输入审批人用户ID" />
-      </el-form-item>
-      <el-form-item label="审批时间" prop="approveTime">
-        <el-date-picker
-          v-model="formData.approveTime"
-          type="date"
-          value-format="x"
-          placeholder="选择审批时间"
-        />
-      </el-form-item>
-      <el-form-item label="审批备注（驳回原因）" prop="approveRemark">
-        <el-input v-model="formData.approveRemark" placeholder="请输入审批备注（驳回原因）" />
-      </el-form-item>
-      <el-form-item label="报工备注" prop="remark">
-        <el-input v-model="formData.remark" placeholder="请输入报工备注" />
+      <el-form-item label="备注" prop="remark">
+        <el-input v-model="formData.remark" type="textarea" :rows="2" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button type="primary" :disabled="formLoading" @click="submitForm">确 定</el-button>
     </template>
   </Dialog>
 </template>
 <script setup lang="ts">
-import { RecordApi, RecordVO } from '@/api/mes/record'
+import { RecordApi, RecordSaveVO } from '@/api/mes/record'
+import * as UserApi from '@/api/system/user'
 
-/** 报工记录 表单 */
 defineOptions({ name: 'RecordForm' })
 
-const { t } = useI18n() // 国际化
-const message = useMessage() // 消息弹窗
+const { t } = useI18n()
+const message = useMessage()
 
-const dialogVisible = ref(false) // 弹窗的是否展示
-const dialogTitle = ref('') // 弹窗的标题
-const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
-const formType = ref('') // 表单的类型：create - 新增；update - 修改
-const formData = ref({
+const dialogVisible = ref(false)
+const dialogTitle = ref('')
+const formLoading = ref(false)
+const formType = ref<'create' | 'update'>('create')
+const userOptions = ref<UserApi.UserVO[]>([])
+const previewLoading = ref(false)
+const wagePreview = ref<number | null>(null)
+
+const detailMeta = reactive({
+  workOrderNo: '',
+  procedureName: ''
+})
+
+const formData = ref<RecordSaveVO & { id?: number }>({
   id: undefined,
-  taskId: undefined,
-  workOrderId: undefined,
-  procedureId: undefined,
-  procedureName: undefined,
-  userId: undefined,
-  userName: undefined,
-  pricingType: undefined,
-  reportQty: undefined,
+  taskId: undefined as unknown as number,
+  userId: undefined as unknown as number,
   goodQty: undefined,
-  defectQty: undefined,
-  defectDetail: undefined,
+  defectQty: 0,
   startTime: undefined,
   endTime: undefined,
-  workMinutes: undefined,
-  wageAmount: undefined,
-  photos: undefined,
-  collectData: undefined,
-  customFields: undefined,
-  status: undefined,
-  approveUserId: undefined,
-  approveTime: undefined,
-  approveRemark: undefined,
   remark: undefined
 })
-const formRules = reactive({
-  taskId: [{ required: true, message: '任务ID，关联 mes_task.id不能为空', trigger: 'blur' }],
-  workOrderId: [{ required: true, message: '工单ID（冗余，加速查询）不能为空', trigger: 'blur' }],
-  procedureId: [{ required: true, message: '工序ID（冗余）不能为空', trigger: 'blur' }],
-  procedureName: [{ required: true, message: '工序名称（快照）不能为空', trigger: 'blur' }],
-  userId: [{ required: true, message: '报工人用户ID不能为空', trigger: 'blur' }],
-  userName: [{ required: true, message: '报工人姓名（快照）不能为空', trigger: 'blur' }],
-  pricingType: [{ required: true, message: '计价方式：1计件 2计时 3混合不能为空', trigger: 'change' }],
-  reportQty: [{ required: true, message: '原始报工数（工人填写，配比换算前）不能为空', trigger: 'blur' }],
-  goodQty: [{ required: true, message: '良品数（= report_qty × report_ratio）不能为空', trigger: 'blur' }],
-  defectQty: [{ required: true, message: '不良品数不能为空', trigger: 'blur' }],
-  wageAmount: [{ required: true, message: '计算所得工资（元）不能为空', trigger: 'blur' }],
-  status: [{ required: true, message: '审批状态：0待审批 1已通过 2已驳回不能为空', trigger: 'blur' }]
-})
-const formRef = ref() // 表单 Ref
 
-/** 打开弹窗 */
+const formRules = reactive({
+  taskId: [{ required: true, message: '任务ID不能为空', trigger: 'blur' }],
+  userId: [{ required: true, message: '报工人不能为空', trigger: 'change' }]
+})
+
+const formRef = ref()
+
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
-  dialogTitle.value = t('action.' + type)
-  formType.value = type
+  dialogTitle.value = type === 'create' ? '新增报工' : '编辑报工'
+  formType.value = type === 'create' ? 'create' : 'update'
+  wagePreview.value = null
+  detailMeta.workOrderNo = ''
+  detailMeta.procedureName = ''
   resetForm()
-  // 修改时，设置数据
+  userOptions.value = await UserApi.getSimpleUserList()
   if (id) {
     formLoading.value = true
     try {
-      formData.value = await RecordApi.getRecord(id)
+      const d: any = await RecordApi.getRecordDetail(id)
+      formData.value = {
+        id,
+        taskId: d.taskId,
+        userId: d.userId,
+        goodQty: d.reportQty,
+        defectQty: d.defectQty ?? 0,
+        startTime: d.startTime,
+        endTime: d.endTime,
+        remark: d.remark
+      }
+      detailMeta.workOrderNo = d.workOrderNo || ''
+      detailMeta.procedureName = d.procedureName || ''
     } finally {
       formLoading.value = false
     }
   }
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open })
 
-/** 提交表单 */
-const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
+const emit = defineEmits(['success'])
+
+const previewWage = async () => {
+  if (!formData.value.taskId || !formData.value.userId) {
+    message.warning('请先填写任务ID与报工人')
+    return
+  }
+  previewLoading.value = true
+  try {
+    const w = await RecordApi.wagePreview({
+      taskId: formData.value.taskId,
+      userId: formData.value.userId,
+      goodQty: formData.value.goodQty,
+      defectQty: formData.value.defectQty,
+      startTime: formData.value.startTime,
+      endTime: formData.value.endTime
+    } as RecordSaveVO)
+    wagePreview.value = typeof w === 'number' ? w : Number(w)
+  } finally {
+    previewLoading.value = false
+  }
+}
+
 const submitForm = async () => {
-  // 校验表单
   await formRef.value.validate()
-  // 提交请求
   formLoading.value = true
   try {
-    const data = formData.value as unknown as RecordVO
+    const payload: RecordSaveVO = {
+      taskId: formData.value.taskId,
+      userId: formData.value.userId,
+      goodQty: formData.value.goodQty,
+      defectQty: formData.value.defectQty ?? 0,
+      startTime: formData.value.startTime,
+      endTime: formData.value.endTime,
+      remark: formData.value.remark
+    }
     if (formType.value === 'create') {
-      await RecordApi.createRecord(data)
+      await RecordApi.createRecord(payload)
       message.success(t('common.createSuccess'))
     } else {
-      await RecordApi.updateRecord(data)
+      await RecordApi.updateRecord({ ...payload, id: formData.value.id })
       message.success(t('common.updateSuccess'))
     }
     dialogVisible.value = false
-    // 发送操作成功的事件
     emit('success')
   } finally {
     formLoading.value = false
   }
 }
 
-/** 重置表单 */
 const resetForm = () => {
   formData.value = {
     id: undefined,
-    taskId: undefined,
-    workOrderId: undefined,
-    procedureId: undefined,
-    procedureName: undefined,
-    userId: undefined,
-    userName: undefined,
-    pricingType: undefined,
-    reportQty: undefined,
+    taskId: undefined as unknown as number,
+    userId: undefined as unknown as number,
     goodQty: undefined,
-    defectQty: undefined,
-    defectDetail: undefined,
+    defectQty: 0,
     startTime: undefined,
     endTime: undefined,
-    workMinutes: undefined,
-    wageAmount: undefined,
-    photos: undefined,
-    collectData: undefined,
-    customFields: undefined,
-    status: undefined,
-    approveUserId: undefined,
-    approveTime: undefined,
-    approveRemark: undefined,
     remark: undefined
   }
   formRef.value?.resetFields()
