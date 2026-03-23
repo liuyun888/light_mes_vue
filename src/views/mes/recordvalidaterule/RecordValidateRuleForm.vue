@@ -10,19 +10,19 @@
       <el-form-item label="规则名称" prop="name">
         <el-input v-model="formData.name" placeholder="请输入规则名称" />
       </el-form-item>
-      <el-form-item label="状态：0停用 1启用" prop="status">
+      <el-form-item label="状态" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio value="1">请选择字典生成</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="校验表达式（支持变量：${good_qty}/${defect_qty}/${plan_qty}等）" prop="ruleExpr">
-        <el-input v-model="formData.ruleExpr" placeholder="请输入校验表达式（支持变量：${good_qty}/${defect_qty}/${plan_qty}等）" />
+      <el-form-item label="校验表达式" prop="ruleExpr">
+        <el-input v-model="formData.ruleExpr" placeholder="请输入校验表达式" />
       </el-form-item>
       <el-form-item label="校验不通过时的错误提示" prop="errorMsg">
         <el-input v-model="formData.errorMsg" placeholder="请输入校验不通过时的错误提示" />
       </el-form-item>
-      <el-form-item label="排序（数字小优先执行）" prop="sort">
-        <el-input v-model="formData.sort" placeholder="请输入排序（数字小优先执行）" />
+      <el-form-item label="排序" prop="sort">
+        <el-input v-model="formData.sort" placeholder="请输入排序" />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -54,10 +54,10 @@ const formData = ref({
 })
 const formRules = reactive({
   name: [{ required: true, message: '规则名称不能为空', trigger: 'blur' }],
-  status: [{ required: true, message: '状态：0停用 1启用不能为空', trigger: 'blur' }],
-  ruleExpr: [{ required: true, message: '校验表达式（支持变量：${good_qty}/${defect_qty}/${plan_qty}等）不能为空', trigger: 'blur' }],
+  status: [{ required: true, message: '状态不能为空', trigger: 'blur' }],
+  ruleExpr: [{ required: true, message: '校验表达式不能为空', trigger: 'blur' }],
   errorMsg: [{ required: true, message: '校验不通过时的错误提示不能为空', trigger: 'blur' }],
-  sort: [{ required: true, message: '排序（数字小优先执行）不能为空', trigger: 'blur' }]
+  sort: [{ required: true, message: '排序不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 

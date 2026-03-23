@@ -10,13 +10,13 @@
       <el-form-item label="工序名称" prop="name">
         <el-input v-model="formData.name" placeholder="请输入工序名称" />
       </el-form-item>
-      <el-form-item label="计价方式：1计件 2计时 3混合" prop="pricingType">
-        <el-select v-model="formData.pricingType" placeholder="请选择计价方式：1计件 2计时 3混合">
+      <el-form-item label="计价方式" prop="pricingType">
+        <el-select v-model="formData.pricingType" placeholder="请选择计价方式">
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="报工数配比，默认1.00，如0.5表示报工2个等于良品1个" prop="reportRatio">
-        <el-input v-model="formData.reportRatio" placeholder="请输入报工数配比，默认1.00，如0.5表示报工2个等于良品1个" />
+      <el-form-item label="报工数配比" prop="reportRatio">
+        <el-input v-model="formData.reportRatio" placeholder="请输入报工数配比" />
       </el-form-item>
       <el-form-item label="报工权限用户ID列表 JSON Array<Long>" prop="allowedUsers">
         <el-input v-model="formData.allowedUsers" placeholder="请输入报工权限用户ID列表 JSON Array<Long>" />
@@ -27,7 +27,7 @@
       <el-form-item label="采集数据字段配置 JSON Array<CollectFieldVO>" prop="collectFields">
         <el-input v-model="formData.collectFields" placeholder="请输入采集数据字段配置 JSON Array<CollectFieldVO>" />
       </el-form-item>
-      <el-form-item label="作业指导书，HTML富文本内容" prop="guideContent">
+      <el-form-item label="作业指导书" prop="guideContent">
         <Editor v-model="formData.guideContent" height="150px" />
       </el-form-item>
       <el-form-item label="作业指导图片URL列表 JSON Array<String>" prop="guideImages">
@@ -70,8 +70,8 @@ const formData = ref({
 })
 const formRules = reactive({
   name: [{ required: true, message: '工序名称不能为空', trigger: 'blur' }],
-  pricingType: [{ required: true, message: '计价方式：1计件 2计时 3混合不能为空', trigger: 'change' }],
-  reportRatio: [{ required: true, message: '报工数配比，默认1.00，如0.5表示报工2个等于良品1个不能为空', trigger: 'blur' }]
+  pricingType: [{ required: true, message: '计价方式不能为空', trigger: 'change' }],
+  reportRatio: [{ required: true, message: '报工数配比不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 

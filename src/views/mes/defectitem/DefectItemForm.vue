@@ -7,8 +7,8 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="不良品项名称，如：划伤、变形、尺寸超差" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入不良品项名称，如：划伤、变形、尺寸超差" />
+      <el-form-item label="不良品项名称" prop="name">
+        <el-input v-model="formData.name" placeholder="请输入不良品项名称" />
       </el-form-item>
       <el-form-item label="备注" prop="remark">
         <el-input v-model="formData.remark" placeholder="请输入备注" />
@@ -39,7 +39,7 @@ const formData = ref({
   remark: undefined
 })
 const formRules = reactive({
-  name: [{ required: true, message: '不良品项名称，如：划伤、变形、尺寸超差不能为空', trigger: 'blur' }]
+  name: [{ required: true, message: '不良品项名称不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 

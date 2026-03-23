@@ -7,20 +7,20 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="工艺路线ID，关联 mes_route.id" prop="routeId">
-        <el-input v-model="formData.routeId" placeholder="请输入工艺路线ID，关联 mes_route.id" />
+      <el-form-item label="工艺路线ID" prop="routeId">
+        <el-input v-model="formData.routeId" placeholder="请输入工艺路线ID" />
       </el-form-item>
-      <el-form-item label="工序ID，关联 mes_procedure.id" prop="procedureId">
-        <el-input v-model="formData.procedureId" placeholder="请输入工序ID，关联 mes_procedure.id" />
+      <el-form-item label="工序ID" prop="procedureId">
+        <el-input v-model="formData.procedureId" placeholder="请输入工序ID" />
       </el-form-item>
-      <el-form-item label="工序顺序，从1开始" prop="seq">
-        <el-input v-model="formData.seq" placeholder="请输入工序顺序，从1开始" />
+      <el-form-item label="工序顺序" prop="seq">
+        <el-input v-model="formData.seq" placeholder="请输入工序顺序" />
       </el-form-item>
-      <el-form-item label="该工序计划数（覆盖工单默认值，可为空）" prop="planQty">
-        <el-input v-model="formData.planQty" placeholder="请输入该工序计划数（覆盖工单默认值，可为空）" />
+      <el-form-item label="工序计划数" prop="planQty">
+        <el-input v-model="formData.planQty" placeholder="请输入工序计划数" />
       </el-form-item>
-      <el-form-item label="报工数配比（冗余自工序，可被工单任务覆盖）" prop="reportRatio">
-        <el-input v-model="formData.reportRatio" placeholder="请输入报工数配比（冗余自工序，可被工单任务覆盖）" />
+      <el-form-item label="报工数配比" prop="reportRatio">
+        <el-input v-model="formData.reportRatio" placeholder="请输入报工数配比" />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -51,10 +51,10 @@ const formData = ref({
   reportRatio: undefined
 })
 const formRules = reactive({
-  routeId: [{ required: true, message: '工艺路线ID，关联 mes_route.id不能为空', trigger: 'blur' }],
-  procedureId: [{ required: true, message: '工序ID，关联 mes_procedure.id不能为空', trigger: 'blur' }],
-  seq: [{ required: true, message: '工序顺序，从1开始不能为空', trigger: 'blur' }],
-  reportRatio: [{ required: true, message: '报工数配比（冗余自工序，可被工单任务覆盖）不能为空', trigger: 'blur' }]
+  routeId: [{ required: true, message: '工艺路线ID不能为空', trigger: 'blur' }],
+  procedureId: [{ required: true, message: '工序ID不能为空', trigger: 'blur' }],
+  seq: [{ required: true, message: '工序顺序不能为空', trigger: 'blur' }],
+  reportRatio: [{ required: true, message: '报工数配比不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 

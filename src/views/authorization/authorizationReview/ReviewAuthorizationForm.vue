@@ -25,7 +25,7 @@
           @remove-tag="handleRemoveTag"
         />
       </el-form-item>
-      <el-form-item label="授权时长（年）" prop="duration">
+      <el-form-item label="授权时长" prop="duration">
         <!-- <el-input
           v-model="formData.duration"
           placeholder="请输入时长"

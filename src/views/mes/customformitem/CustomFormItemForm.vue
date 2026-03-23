@@ -7,23 +7,23 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="表单单据ID，关联 mes_custom_form.id" prop="formId">
-        <el-input v-model="formData.formId" placeholder="请输入表单单据ID，关联 mes_custom_form.id" />
+      <el-form-item label="表单单据ID" prop="formId">
+        <el-input v-model="formData.formId" placeholder="请输入表单单据ID" />
       </el-form-item>
       <el-form-item label="产品ID" prop="productId">
         <el-input v-model="formData.productId" placeholder="请输入产品ID" />
       </el-form-item>
-      <el-form-item label="产品名称（快照）" prop="productName">
-        <el-input v-model="formData.productName" placeholder="请输入产品名称（快照）" />
+      <el-form-item label="产品名称" prop="productName">
+        <el-input v-model="formData.productName" placeholder="请输入产品名称" />
       </el-form-item>
       <el-form-item label="计划数量" prop="planQty">
         <el-input v-model="formData.planQty" placeholder="请输入计划数量" />
       </el-form-item>
-      <el-form-item label="生成的工单ID，关联 mes_work_order.id" prop="workOrderId">
-        <el-input v-model="formData.workOrderId" placeholder="请输入生成的工单ID，关联 mes_work_order.id" />
+      <el-form-item label="生成的工单ID" prop="workOrderId">
+        <el-input v-model="formData.workOrderId" placeholder="请输入生成的工单ID" />
       </el-form-item>
-      <el-form-item label="工单自定义字段 JSON Map<String,Object>" prop="customFields">
-        <el-input v-model="formData.customFields" placeholder="请输入工单自定义字段 JSON Map<String,Object>" />
+      <el-form-item label="工单自定义字段" prop="customFields">
+        <el-input v-model="formData.customFields" placeholder="请输入工单自定义字段" />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -55,9 +55,9 @@ const formData = ref({
   customFields: undefined
 })
 const formRules = reactive({
-  formId: [{ required: true, message: '表单单据ID，关联 mes_custom_form.id不能为空', trigger: 'blur' }],
+  formId: [{ required: true, message: '表单单据ID不能为空', trigger: 'blur' }],
   productId: [{ required: true, message: '产品ID不能为空', trigger: 'blur' }],
-  productName: [{ required: true, message: '产品名称（快照）不能为空', trigger: 'blur' }],
+  productName: [{ required: true, message: '产品名称不能为空', trigger: 'blur' }],
   planQty: [{ required: true, message: '计划数量不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref

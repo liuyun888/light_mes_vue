@@ -7,40 +7,40 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="业务类型：1产品 2工序 3工单 4报工 5用户" prop="bizType">
-        <el-select v-model="formData.bizType" placeholder="请选择业务类型：1产品 2工序 3工单 4报工 5用户">
+      <el-form-item label="业务类型" prop="bizType">
+        <el-select v-model="formData.bizType" placeholder="请选择业务类型">
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="字段Key（英文，同租户同bizType下唯一，代码引用用）" prop="fieldKey">
-        <el-input v-model="formData.fieldKey" placeholder="请输入字段Key（英文，同租户同bizType下唯一，代码引用用）" />
+      <el-form-item label="字段Key" prop="fieldKey">
+        <el-input v-model="formData.fieldKey" placeholder="请输入字段Key" />
       </el-form-item>
       <el-form-item label="字段显示名称" prop="fieldName">
         <el-input v-model="formData.fieldName" placeholder="请输入字段显示名称" />
       </el-form-item>
-      <el-form-item label="字段类型：1文本 2数字 3时间 4拍照 5单选 6复选 7公式 8关联对象 9关联属性" prop="fieldType">
-        <el-select v-model="formData.fieldType" placeholder="请选择字段类型：1文本 2数字 3时间 4拍照 5单选 6复选 7公式 8关联对象 9关联属性">
+      <el-form-item label="字段类型" prop="fieldType">
+        <el-select v-model="formData.fieldType" placeholder="请选择字段类型">
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="是否必填：0否 1是" prop="required">
+      <el-form-item label="是否必填" prop="required">
         <el-radio-group v-model="formData.required">
           <el-radio value="1">请选择字典生成</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="选项列表（type=5/6时必填）JSON Array<String>" prop="options">
-        <el-input v-model="formData.options" placeholder="请输入选项列表（type=5/6时必填）JSON Array<String>" />
+      <el-form-item label="选项列表" prop="options">
+        <el-input v-model="formData.options" placeholder="请输入选项列表" />
       </el-form-item>
-      <el-form-item label="公式表达式（type=7时填写）" prop="formula">
-        <el-input v-model="formData.formula" placeholder="请输入公式表达式（type=7时填写）" />
+      <el-form-item label="公式表达式" prop="formula">
+        <el-input v-model="formData.formula" placeholder="请输入公式表达式" />
       </el-form-item>
-      <el-form-item label="关联对象业务类型（type=8时必填）" prop="refBizType">
-        <el-select v-model="formData.refBizType" placeholder="请选择关联对象业务类型（type=8时必填）">
+      <el-form-item label="关联对象业务类型" prop="refBizType">
+        <el-select v-model="formData.refBizType" placeholder="请选择关联对象业务类型">
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="关联属性字段Key（type=9时必填）" prop="refField">
-        <el-input v-model="formData.refField" placeholder="请输入关联属性字段Key（type=9时必填）" />
+      <el-form-item label="关联属性字段Key" prop="refField">
+        <el-input v-model="formData.refField" placeholder="请输入关联属性字段Key" />
       </el-form-item>
       <el-form-item label="显示排序" prop="sort">
         <el-input v-model="formData.sort" placeholder="请输入显示排序" />
@@ -83,11 +83,11 @@ const formData = ref({
   remark: undefined
 })
 const formRules = reactive({
-  bizType: [{ required: true, message: '业务类型：1产品 2工序 3工单 4报工 5用户不能为空', trigger: 'change' }],
-  fieldKey: [{ required: true, message: '字段Key（英文，同租户同bizType下唯一，代码引用用）不能为空', trigger: 'blur' }],
+  bizType: [{ required: true, message: '业务类型不能为空', trigger: 'change' }],
+  fieldKey: [{ required: true, message: '字段Key不能为空', trigger: 'blur' }],
   fieldName: [{ required: true, message: '字段显示名称不能为空', trigger: 'blur' }],
-  fieldType: [{ required: true, message: '字段类型：1文本 2数字 3时间 4拍照 5单选 6复选 7公式 8关联对象 9关联属性不能为空', trigger: 'change' }],
-  required: [{ required: true, message: '是否必填：0否 1是不能为空', trigger: 'blur' }],
+  fieldType: [{ required: true, message: '字段类型不能为空', trigger: 'change' }],
+  required: [{ required: true, message: '是否必填不能为空', trigger: 'blur' }],
   sort: [{ required: true, message: '显示排序不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref

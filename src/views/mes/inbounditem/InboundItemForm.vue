@@ -7,26 +7,26 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="入库单ID，关联 mes_inbound_order.id" prop="inboundOrderId">
-        <el-input v-model="formData.inboundOrderId" placeholder="请输入入库单ID，关联 mes_inbound_order.id" />
+      <el-form-item label="入库单ID" prop="inboundOrderId">
+        <el-input v-model="formData.inboundOrderId" placeholder="请输入入库单ID" />
       </el-form-item>
       <el-form-item label="产品ID" prop="productId">
         <el-input v-model="formData.productId" placeholder="请输入产品ID" />
       </el-form-item>
-      <el-form-item label="产品名称（快照）" prop="productName">
-        <el-input v-model="formData.productName" placeholder="请输入产品名称（快照）" />
+      <el-form-item label="产品名称" prop="productName">
+        <el-input v-model="formData.productName" placeholder="请输入产品名称" />
       </el-form-item>
-      <el-form-item label="产品编号（快照）" prop="productCode">
-        <el-input v-model="formData.productCode" placeholder="请输入产品编号（快照）" />
+      <el-form-item label="产品编号" prop="productCode">
+        <el-input v-model="formData.productCode" placeholder="请输入产品编号" />
       </el-form-item>
       <el-form-item label="入库数量" prop="qty">
         <el-input v-model="formData.qty" placeholder="请输入入库数量" />
       </el-form-item>
-      <el-form-item label="计量单位ID（快照）" prop="unitId">
-        <el-input v-model="formData.unitId" placeholder="请输入计量单位ID（快照）" />
+      <el-form-item label="计量单位ID" prop="unitId">
+        <el-input v-model="formData.unitId" placeholder="请输入计量单位ID" />
       </el-form-item>
-      <el-form-item label="计量单位名称（快照）" prop="unitName">
-        <el-input v-model="formData.unitName" placeholder="请输入计量单位名称（快照）" />
+      <el-form-item label="计量单位名称" prop="unitName">
+        <el-input v-model="formData.unitName" placeholder="请输入计量单位名称" />
       </el-form-item>
       <el-form-item label="明细备注" prop="remark">
         <el-input v-model="formData.remark" placeholder="请输入明细备注" />
@@ -63,10 +63,10 @@ const formData = ref({
   remark: undefined
 })
 const formRules = reactive({
-  inboundOrderId: [{ required: true, message: '入库单ID，关联 mes_inbound_order.id不能为空', trigger: 'blur' }],
+  inboundOrderId: [{ required: true, message: '入库单ID不能为空', trigger: 'blur' }],
   productId: [{ required: true, message: '产品ID不能为空', trigger: 'blur' }],
-  productName: [{ required: true, message: '产品名称（快照）不能为空', trigger: 'blur' }],
-  productCode: [{ required: true, message: '产品编号（快照）不能为空', trigger: 'blur' }],
+  productName: [{ required: true, message: '产品名称不能为空', trigger: 'blur' }],
+  productCode: [{ required: true, message: '产品编号不能为空', trigger: 'blur' }],
   qty: [{ required: true, message: '入库数量不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref

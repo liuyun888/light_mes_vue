@@ -10,25 +10,25 @@
       <el-form-item label="产品ID" prop="productId">
         <el-input v-model="formData.productId" placeholder="请输入产品ID" />
       </el-form-item>
-      <el-form-item label="产品名称（快照）" prop="productName">
-        <el-input v-model="formData.productName" placeholder="请输入产品名称（快照）" />
+      <el-form-item label="产品名称" prop="productName">
+        <el-input v-model="formData.productName" placeholder="请输入产品名称" />
       </el-form-item>
-      <el-form-item label="产品编号（快照）" prop="productCode">
-        <el-input v-model="formData.productCode" placeholder="请输入产品编号（快照）" />
+      <el-form-item label="产品编号" prop="productCode">
+        <el-input v-model="formData.productCode" placeholder="请输入产品编号" />
       </el-form-item>
-      <el-form-item label="业务类型：1入库 2出库" prop="bizType">
-        <el-select v-model="formData.bizType" placeholder="请选择业务类型：1入库 2出库">
+      <el-form-item label="业务类型" prop="bizType">
+        <el-select v-model="formData.bizType" placeholder="请选择业务类型">
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="关联业务单据ID（入库单/出库单ID）" prop="bizId">
-        <el-input v-model="formData.bizId" placeholder="请输入关联业务单据ID（入库单/出库单ID）" />
+      <el-form-item label="关联业务单据ID" prop="bizId">
+        <el-input v-model="formData.bizId" placeholder="请输入关联业务单据ID" />
       </el-form-item>
-      <el-form-item label="关联业务单据编号（快照）" prop="bizNo">
-        <el-input v-model="formData.bizNo" placeholder="请输入关联业务单据编号（快照）" />
+      <el-form-item label="关联业务单据编号" prop="bizNo">
+        <el-input v-model="formData.bizNo" placeholder="请输入关联业务单据编号" />
       </el-form-item>
-      <el-form-item label="变动数量（正数入库，负数出库）" prop="qty">
-        <el-input v-model="formData.qty" placeholder="请输入变动数量（正数入库，负数出库）" />
+      <el-form-item label="变动数量" prop="qty">
+        <el-input v-model="formData.qty" placeholder="请输入变动数量" />
       </el-form-item>
       <el-form-item label="变动前库存数量" prop="beforeQty">
         <el-input v-model="formData.beforeQty" placeholder="请输入变动前库存数量" />
@@ -74,12 +74,12 @@ const formData = ref({
 })
 const formRules = reactive({
   productId: [{ required: true, message: '产品ID不能为空', trigger: 'blur' }],
-  productName: [{ required: true, message: '产品名称（快照）不能为空', trigger: 'blur' }],
-  productCode: [{ required: true, message: '产品编号（快照）不能为空', trigger: 'blur' }],
-  bizType: [{ required: true, message: '业务类型：1入库 2出库不能为空', trigger: 'change' }],
-  bizId: [{ required: true, message: '关联业务单据ID（入库单/出库单ID）不能为空', trigger: 'blur' }],
-  bizNo: [{ required: true, message: '关联业务单据编号（快照）不能为空', trigger: 'blur' }],
-  qty: [{ required: true, message: '变动数量（正数入库，负数出库）不能为空', trigger: 'blur' }],
+  productName: [{ required: true, message: '产品名称不能为空', trigger: 'blur' }],
+  productCode: [{ required: true, message: '产品编号不能为空', trigger: 'blur' }],
+  bizType: [{ required: true, message: '业务类型不能为空', trigger: 'change' }],
+  bizId: [{ required: true, message: '关联业务单据ID不能为空', trigger: 'blur' }],
+  bizNo: [{ required: true, message: '关联业务单据编号不能为空', trigger: 'blur' }],
+  qty: [{ required: true, message: '变动数量不能为空', trigger: 'blur' }],
   beforeQty: [{ required: true, message: '变动前库存数量不能为空', trigger: 'blur' }],
   afterQty: [{ required: true, message: '变动后库存数量不能为空', trigger: 'blur' }]
 })

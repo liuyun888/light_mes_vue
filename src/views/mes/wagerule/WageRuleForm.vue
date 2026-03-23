@@ -7,21 +7,21 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="状态：0草稿 1执行中" prop="status">
+      <el-form-item label="状态" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio value="1">请选择字典生成</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="取数维度 JSON Array&lt;String&gt;，如 [\"product\",\"procedure\",\"user\"]" prop="dimensions">
-        <el-input v-model="formData.dimensions" placeholder="请输入取数维度 JSON Array<String>，如 [\"product\",\"procedure\",\"user\"]" />
+      <el-form-item label="取数维度" prop="dimensions">
+        <el-input v-model="formData.dimensions" placeholder="请输入取数维度" />
       </el-form-item>
       <el-form-item
-        label="优先级组合 JSON Array&lt;Array&lt;String&gt;&gt;，如 [[\"product\",\"procedure\"],[\"procedure\"]]"
+        label="优先级组合"
         prop="priority"
       >
         <el-input
           v-model="formData.priority"
-          placeholder="请输入优先级组合 JSON Array<Array<String>>，如 [[\"product\",\"procedure\"],[\"procedure\"]]"
+          placeholder="请输入优先级组合"
         />
       </el-form-item>
       <el-form-item label="备注" prop="remark">
@@ -55,9 +55,9 @@ const formData = ref({
   remark: undefined
 })
 const formRules = reactive({
-  status: [{ required: true, message: '状态：0草稿 1执行中不能为空', trigger: 'blur' }],
-  dimensions: [{ required: true, message: '取数维度 JSON Array<String>，如 ["product","procedure","user"]不能为空', trigger: 'blur' }],
-  priority: [{ required: true, message: '优先级组合 JSON Array<Array<String>>，如 [["product","procedure"],["procedure"]]不能为空', trigger: 'blur' }]
+  status: [{ required: true, message: '状态不能为空', trigger: 'blur' }],
+  dimensions: [{ required: true, message: '取数维度不能为空', trigger: 'blur' }],
+  priority: [{ required: true, message: '优先级组合不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 

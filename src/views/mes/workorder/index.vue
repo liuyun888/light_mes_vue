@@ -8,10 +8,10 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="工单编号（租户内唯一）" prop="orderNo">
+      <el-form-item label="工单编号" prop="orderNo">
         <el-input
           v-model="queryParams.orderNo"
-          placeholder="请输入工单编号（租户内唯一）"
+          placeholder="请输入工单编号"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -26,28 +26,28 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="产品名称（快照，创建时固化）" prop="productName">
+      <el-form-item label="产品名称" prop="productName">
         <el-input
           v-model="queryParams.productName"
-          placeholder="请输入产品名称（快照，创建时固化）"
+          placeholder="请输入产品名称"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="产品编号（快照，创建时固化）" prop="productCode">
+      <el-form-item label="产品编号" prop="productCode">
         <el-input
           v-model="queryParams.productCode"
-          placeholder="请输入产品编号（快照，创建时固化）"
+          placeholder="请输入产品编号"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="工艺路线ID（快照来源，可为空）" prop="routeId">
+      <el-form-item label="工艺路线ID" prop="routeId">
         <el-input
           v-model="queryParams.routeId"
-          placeholder="请输入工艺路线ID（快照来源，可为空）"
+          placeholder="请输入工艺路线ID"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -75,19 +75,19 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="累计良品数（报工汇总）" prop="goodQty">
+      <el-form-item label="累计良品数" prop="goodQty">
         <el-input
           v-model="queryParams.goodQty"
-          placeholder="请输入累计良品数（报工汇总）"
+          placeholder="请输入累计良品数"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="累计不良品数（报工汇总）" prop="defectQty">
+      <el-form-item label="累计不良品数" prop="defectQty">
         <el-input
           v-model="queryParams.defectQty"
-          placeholder="请输入累计不良品数（报工汇总）"
+          placeholder="请输入累计不良品数"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -114,7 +114,7 @@
           class="!w-220px"
         />
       </el-form-item>
-      <el-form-item label="实际开始时间（点击开始时自动填充）" prop="actualStart">
+      <el-form-item label="实际开始时间" prop="actualStart">
         <el-date-picker
           v-model="queryParams.actualStart"
           value-format="YYYY-MM-DD"
@@ -124,7 +124,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="实际结束时间（点击结束时自动填充）" prop="actualEnd">
+      <el-form-item label="实际结束时间" prop="actualEnd">
         <el-date-picker
           v-model="queryParams.actualEnd"
           value-format="YYYY-MM-DD"
@@ -134,19 +134,19 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="工单二维码图片OSS URL（异步生成）" prop="qrCodeUrl">
+      <el-form-item label="工单二维码图片OSS URL" prop="qrCodeUrl">
         <el-input
           v-model="queryParams.qrCodeUrl"
-          placeholder="请输入工单二维码图片OSS URL（异步生成）"
+          placeholder="请输入工单二维码图片OSS URL"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="自定义字段 JSON Map<String,Object>" prop="customFields">
+      <el-form-item label="自定义字段" prop="customFields">
         <el-input
           v-model="queryParams.customFields"
-          placeholder="请输入自定义字段 JSON Map<String,Object>"
+          placeholder="请输入自定义字段"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"

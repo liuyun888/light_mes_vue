@@ -48,27 +48,21 @@
                     :duration="2600"
                     :end-val="item.val"
                     :start-val="0"
-                    :decimals="index > 3 ? 2 : 0"
+                    :decimals="item.decimals ?? 0"
                     class="home-top-num"
                   />
                   <ul>
                     <li>
-                      <span>昨日新增</span>
+                      <span>{{ item.sub1Label }}</span>
                       <span>{{ item.val1 }}</span>
                     </li>
                     <li>
-                      <span>本月新增</span>
+                      <span>{{ item.sub2Label }}</span>
                       <span>{{ item.val2 }}</span>
                     </li>
                   </ul>
                 </div>
-                <img src="@/assets/imgs/home-ticon2.png" alt="icon" v-if="index === 0" />
-                <img src="@/assets/imgs/home-ticon3.png" alt="icon" v-else-if="index === 1" />
-                <img src="@/assets/imgs/home-ticon4.png" alt="icon" v-else-if="index === 2" />
-                <img src="@/assets/imgs/home-ticon5.png" alt="icon" v-else-if="index === 3" />
-                <img src="@/assets/imgs/home-ticon6.png" alt="icon" v-else-if="index === 4" />
-                <img src="@/assets/imgs/home-ticon7.png" alt="icon" v-else-if="index === 5" />
-                <img src="@/assets/imgs/home-ticon8.png" alt="icon" v-else-if="index === 6" />
+                <img :src="item.icon" alt="icon" v-if="item.icon" />
               </div>
             </template>
           </el-skeleton>
@@ -122,9 +116,16 @@
 </template>
 <script lang="ts" setup>
 import { getHomeData } from '@/api/system/home/index'
+import * as DashboardApi from '@/api/mes/dashboard'
+import { DeviceOutputDashboardApi } from '@/api/mes/device'
 import { useUserStore } from '@/store/modules/user'
 import dayjs from 'dayjs'
 import * as echarts from 'echarts'
+import homeTicon2 from '@/assets/imgs/home-ticon2.png'
+import homeTicon3 from '@/assets/imgs/home-ticon3.png'
+import homeTicon4 from '@/assets/imgs/home-ticon4.png'
+import homeTicon5 from '@/assets/imgs/home-ticon5.png'
+import homeTicon6 from '@/assets/imgs/home-ticon6.png'
 
 defineOptions({ name: 'Home2' })
 
@@ -133,13 +134,61 @@ const loading = ref(true)
 const userStore = useUserStore()
 
 const homeList: any = [
-  { name: '预审核保单', val: 0, val1: '0', val2: '0' },
-  { name: '认领保单', val: 0, val1: '0', val2: '0' },
-  { name: '费用结算导入', val: 0, val1: '0', val2: '0' },
-  { name: '资金转账', val: 0, val1: '0', val2: '0' },
-  { name: '结算金额', val: 0, val1: '0', val2: '0' },
-  { name: '附加费', val: 0, val1: '￥0.00', val2: '￥0.00' },
-  { name: '价值抵扣', val: 0, val1: '￥0.00', val2: '￥0.00' }
+  {
+    key: 'report',
+    name: '今日报工条数',
+    val: 0,
+    decimals: 0,
+    val1: 0,
+    sub1Label: '今日良品',
+    val2: 0,
+    sub2Label: '今日不良',
+    icon: homeTicon2
+  },
+  {
+    key: 'deviceOnline',
+    name: '设备在线数',
+    val: 0,
+    decimals: 0,
+    val1: 0,
+    sub1Label: '设备离线',
+    val2: 0,
+    sub2Label: '设备总数',
+    icon: homeTicon3
+  },
+  {
+    key: 'defectRate',
+    name: '今日不良率(%)',
+    val: 0,
+    decimals: 2,
+    val1: 0,
+    sub1Label: '今日不良',
+    val2: 0,
+    sub2Label: '今日良品',
+    icon: homeTicon4
+  },
+  {
+    key: 'processingWorkOrder',
+    name: '执行中工单',
+    val: 0,
+    decimals: 0,
+    val1: 0,
+    sub1Label: '工序任务数',
+    val2: 0,
+    sub2Label: '实时播报条数',
+    icon: homeTicon5
+  },
+  {
+    key: 'goodQty',
+    name: '今日良品数',
+    val: 0,
+    decimals: 0,
+    val1: 0,
+    sub1Label: '今日不良',
+    val2: 0,
+    sub2Label: '不良率(%)',
+    icon: homeTicon6
+  }
 ]
 const remainAmount: number = ref(0)
 
@@ -153,37 +202,56 @@ let myChart2: any = null
 
 // 获取数据
 const getData = async () => {
-  const data = await getHomeData()
-  homeList[0].val = data.preAudit
-  homeList[0].val1 = data.preAuditYesterday
-  homeList[0].val2 = data.preAuditMonth
-  homeList[1].val = data.policy
-  homeList[1].val1 = data.policyYesterday
-  homeList[1].val2 = data.policyMonth
-  homeList[2].val = data.costPolicy
-  homeList[2].val1 = data.costPolicyYesterday
-  homeList[2].val2 = data.costPolicyMonth
-  homeList[3].val = data.transfer
-  homeList[3].val1 = data.transferYesterday
-  homeList[3].val2 = data.transferMonth
-  homeList[4].val = data.refundAmount
-  homeList[4].val1 = '￥' + data.refundAmountYesterday
-  homeList[4].val2 = '￥' + data.refundAmountMonth
-  homeList[5].val = data.surchargeAmount
-  homeList[5].val1 = '￥' + data.surchargeAmountYesterday
-  homeList[5].val2 = '￥' + data.surchargeAmountMonth
-  homeList[6].val = data.deduction
-  homeList[6].val1 = '￥' + data.deductionYesterday
-  homeList[6].val2 = '￥' + data.deductionMonth
-  remainAmount.value = data.remainAmount
-  dataX.value = data.preAuditDateCountVOList.map((item) => item.date)
-  dataY.value = data.preAuditDateCountVOList.map((item) => item.cumulativeCount)
-  const arr = data.preAuditDateCountVOList.map((item) => [item.date, item.cumulativeCount])
+  const systemData = await getHomeData()
+
+  const [dashHome, deviceBoard] = await Promise.all([
+    DashboardApi.getDashboardHome({ taskTimeRange: 'today', taskIncludeNotStart: false }),
+    DeviceOutputDashboardApi.getBoard({})
+  ])
+
+  const perf = dashHome?.performance || {}
+  const todayReportCount = Number(perf.todayReportCount ?? 0)
+  const todayGoodQty = Number(perf.todayGoodQty ?? 0)
+  const todayDefectQty = Number(perf.todayDefectQty ?? 0)
+  const defectRatePercent = Number(perf.todayDefectRatePercent ?? 0)
+  const processingWorkOrderCount = Number(perf.processingWorkOrderCount ?? 0)
+
+  const deviceList = Array.isArray(deviceBoard) ? deviceBoard : []
+  const deviceTotalCount = deviceList.length
+  const deviceOnlineCount = deviceList.filter((d) => Number(d?.onlineStatus) === 1).length
+  const deviceOfflineCount = deviceTotalCount - deviceOnlineCount
+
+  // 首页卡片（报工/设备等）
+  homeList[0].val = todayReportCount
+  homeList[0].val1 = todayGoodQty
+  homeList[0].val2 = todayDefectQty
+
+  homeList[1].val = deviceOnlineCount
+  homeList[1].val1 = deviceOfflineCount
+  homeList[1].val2 = deviceTotalCount
+
+  homeList[2].val = defectRatePercent
+  homeList[2].val1 = todayDefectQty
+  homeList[2].val2 = todayGoodQty
+
+  homeList[3].val = processingWorkOrderCount
+  homeList[3].val1 = dashHome?.taskProgress?.length || 0
+  homeList[3].val2 = dashHome?.realtimeBroadcast?.length || 0
+
+  homeList[4].val = todayGoodQty
+  homeList[4].val1 = todayDefectQty
+  homeList[4].val2 = defectRatePercent
+
+  // 下面保持原先的“机构余额 + 折线/饼图”逻辑不动
+  remainAmount.value = systemData.remainAmount
+  dataX.value = systemData.preAuditDateCountVOList.map((item) => item.date)
+  dataY.value = systemData.preAuditDateCountVOList.map((item) => item.cumulativeCount)
+  const arr = systemData.preAuditDateCountVOList.map((item) => [item.date, item.cumulativeCount])
   dataXY.value[0].coords = arr
   dataPie.value = [
-    { name: '结算金额', value: data.refundAmount },
-    { name: '附加费', value: data.surchargeAmount },
-    { name: '价值抵扣', value: data.deduction }
+    { name: '结算金额', value: systemData.refundAmount },
+    { name: '附加费', value: systemData.surchargeAmount },
+    { name: '价值抵扣', value: systemData.deduction }
   ]
 }
 

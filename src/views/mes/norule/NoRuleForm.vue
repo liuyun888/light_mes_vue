@@ -7,30 +7,30 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="业务类型：work_order / inbound / outbound / product等" prop="bizType">
-        <el-select v-model="formData.bizType" placeholder="请选择业务类型：work_order / inbound / outbound / product等">
+      <el-form-item label="业务类型" prop="bizType">
+        <el-select v-model="formData.bizType" placeholder="请选择业务类型">
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="编号前缀，如 WO / IN / OUT" prop="prefix">
-        <el-input v-model="formData.prefix" placeholder="请输入编号前缀，如 WO / IN / OUT" />
+      <el-form-item label="编号前缀" prop="prefix">
+        <el-input v-model="formData.prefix" placeholder="请输入编号前缀" />
       </el-form-item>
-      <el-form-item label="是否包含日期：0否 1是" prop="hasDate">
+      <el-form-item label="是否包含日期" prop="hasDate">
         <el-radio-group v-model="formData.hasDate">
           <el-radio value="1">请选择字典生成</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="日期格式，如 yyyyMMdd / yyyyMM" prop="dateFormat">
-        <el-input v-model="formData.dateFormat" placeholder="请输入日期格式，如 yyyyMMdd / yyyyMM" />
+      <el-form-item label="日期格式" prop="dateFormat">
+        <el-input v-model="formData.dateFormat" placeholder="请输入日期格式" />
       </el-form-item>
-      <el-form-item label="流水号长度（4位=0001-9999）" prop="seqLength">
-        <el-input v-model="formData.seqLength" placeholder="请输入流水号长度（4位=0001-9999）" />
+      <el-form-item label="流水号长度" prop="seqLength">
+        <el-input v-model="formData.seqLength" placeholder="请输入流水号长度" />
       </el-form-item>
-      <el-form-item label="流水号重置周期：daily（每日）/ monthly（每月）/ never（永不）" prop="seqReset">
-        <el-input v-model="formData.seqReset" placeholder="请输入流水号重置周期：daily（每日）/ monthly（每月）/ never（永不）" />
+      <el-form-item label="流水号重置周期" prop="seqReset">
+        <el-input v-model="formData.seqReset" placeholder="请输入流水号重置周期" />
       </el-form-item>
-      <el-form-item label="预览示例（展示用，系统自动计算填充）" prop="preview">
-        <el-input v-model="formData.preview" placeholder="请输入预览示例（展示用，系统自动计算填充）" />
+      <el-form-item label="预览示例" prop="preview">
+        <el-input v-model="formData.preview" placeholder="请输入预览示例" />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -63,9 +63,9 @@ const formData = ref({
   preview: undefined
 })
 const formRules = reactive({
-  bizType: [{ required: true, message: '业务类型：work_order / inbound / outbound / product等不能为空', trigger: 'change' }],
-  hasDate: [{ required: true, message: '是否包含日期：0否 1是不能为空', trigger: 'blur' }],
-  seqLength: [{ required: true, message: '流水号长度（4位=0001-9999）不能为空', trigger: 'blur' }]
+  bizType: [{ required: true, message: '业务类型不能为空', trigger: 'change' }],
+  hasDate: [{ required: true, message: '是否包含日期不能为空', trigger: 'blur' }],
+  seqLength: [{ required: true, message: '流水号长度不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 

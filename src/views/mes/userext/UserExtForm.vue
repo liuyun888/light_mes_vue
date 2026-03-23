@@ -10,16 +10,16 @@
       <el-form-item label="关联 system_user.id" prop="userId">
         <el-input v-model="formData.userId" placeholder="请输入关联 system_user.id" />
       </el-form-item>
-      <el-form-item label="是否虚拟用户：0否 1是（虚拟用户不可登录）" prop="isVirtual">
+      <el-form-item label="是否虚拟用户" prop="isVirtual">
         <el-radio-group v-model="formData.isVirtual">
           <el-radio value="1">请选择字典生成</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="小程序端权限JSON Array<String>（覆盖角色权限）" prop="appPermissions">
-        <el-input v-model="formData.appPermissions" placeholder="请输入小程序端权限JSON Array<String>（覆盖角色权限）" />
+      <el-form-item label="小程序端权限" prop="appPermissions">
+        <el-input v-model="formData.appPermissions" placeholder="请输入小程序端权限" />
       </el-form-item>
-      <el-form-item label="Web端权限JSON Array<String>（覆盖角色权限）" prop="webPermissions">
-        <el-input v-model="formData.webPermissions" placeholder="请输入Web端权限JSON Array<String>（覆盖角色权限）" />
+      <el-form-item label="Web端权限" prop="webPermissions">
+        <el-input v-model="formData.webPermissions" placeholder="请输入Web端权限" />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -50,7 +50,7 @@ const formData = ref({
 })
 const formRules = reactive({
   userId: [{ required: true, message: '关联 system_user.id不能为空', trigger: 'blur' }],
-  isVirtual: [{ required: true, message: '是否虚拟用户：0否 1是（虚拟用户不可登录）不能为空', trigger: 'blur' }]
+  isVirtual: [{ required: true, message: '是否虚拟用户不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 

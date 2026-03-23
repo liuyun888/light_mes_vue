@@ -22,7 +22,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="良品(原始)" prop="goodQty">
+      <el-form-item label="良品" prop="goodQty">
         <el-input-number v-model="formData.goodQty" :min="0" :precision="4" class="!w-100%" />
         <span class="text-12px text-gray-500 ml-8px">配比换算由服务端完成</span>
       </el-form-item>

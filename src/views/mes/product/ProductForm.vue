@@ -7,10 +7,10 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="产品编号（创建后不可修改）" prop="code">
+      <el-form-item label="产品编号" prop="code">
         <el-input
           v-model="formData.code"
-          placeholder="请输入产品编号（创建后不可修改）"
+          placeholder="请输入产品编号"
           :disabled="formType === 'update'"
         />
       </el-form-item>
@@ -48,8 +48,8 @@
       <el-form-item v-if="formType === 'update'" label="当前库存">
         <el-input v-model="formData.stockQty" disabled />
       </el-form-item>
-      <el-form-item label="库存预警数量，低于该值时报警" prop="stockWarnQty">
-        <el-input v-model="formData.stockWarnQty" placeholder="请输入库存预警数量，低于该值时报警" />
+      <el-form-item label="库存预警数量" prop="stockWarnQty">
+        <el-input v-model="formData.stockWarnQty" placeholder="请输入库存预警数量" />
       </el-form-item>
       <el-form-item label="自定义字段 JSON Map<String,Object>" prop="customFields">
         <el-input v-model="formData.customFields" placeholder="请输入自定义字段 JSON Map<String,Object>" />
@@ -92,7 +92,7 @@ const formData = ref({
   remark: undefined
 })
 const formRules = reactive({
-  code: [{ required: true, message: '产品编号（创建后不可修改）不能为空', trigger: 'blur' }],
+  code: [{ required: true, message: '产品编号不能为空', trigger: 'blur' }],
   name: [{ required: true, message: '产品名称不能为空', trigger: 'blur' }],
   unitId: [{ required: false, message: '请选择计量单位', trigger: 'change' }]
 })

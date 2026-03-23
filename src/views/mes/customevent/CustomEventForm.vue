@@ -10,28 +10,28 @@
       <el-form-item label="事件规则名称" prop="name">
         <el-input v-model="formData.name" placeholder="请输入事件规则名称" />
       </el-form-item>
-      <el-form-item label="状态：0停用 1启用" prop="status">
+      <el-form-item label="状态" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio value="1">请选择字典生成</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="触发表单类型：task / record" prop="triggerForm">
-        <el-input v-model="formData.triggerForm" placeholder="请输入触发表单类型：task / record" />
+      <el-form-item label="触发表单类型" prop="triggerForm">
+        <el-input v-model="formData.triggerForm" placeholder="请输入触发表单类型" />
       </el-form-item>
-      <el-form-item label="触发条件 JSON Array，如：[{field,op,value}]" prop="triggerCondition">
-        <el-input v-model="formData.triggerCondition" placeholder="请输入触发条件 JSON Array，如：[{field,op,value}]" />
+      <el-form-item label="触发条件" prop="triggerCondition">
+        <el-input v-model="formData.triggerCondition" placeholder="请输入触发条件" />
       </el-form-item>
-      <el-form-item label="执行表单类型：task / work_order" prop="execForm">
-        <el-input v-model="formData.execForm" placeholder="请输入执行表单类型：task / work_order" />
+      <el-form-item label="执行表单类型" prop="execForm">
+        <el-input v-model="formData.execForm" placeholder="请输入执行表单类型" />
       </el-form-item>
-      <el-form-item label="执行动作：start_task / finish_task / finish_work_order" prop="execAction">
-        <el-input v-model="formData.execAction" placeholder="请输入执行动作：start_task / finish_task / finish_work_order" />
+      <el-form-item label="执行动作" prop="execAction">
+        <el-input v-model="formData.execAction" placeholder="请输入执行动作" />
       </el-form-item>
-      <el-form-item label="执行过滤：current_order / next_procedure" prop="execFilter">
-        <el-input v-model="formData.execFilter" placeholder="请输入执行过滤：current_order / next_procedure" />
+      <el-form-item label="执行过滤" prop="execFilter">
+        <el-input v-model="formData.execFilter" placeholder="请输入执行过滤" />
       </el-form-item>
-      <el-form-item label="规则排序（数字小优先）" prop="sort">
-        <el-input v-model="formData.sort" placeholder="请输入规则排序（数字小优先）" />
+      <el-form-item label="规则排序" prop="sort">
+        <el-input v-model="formData.sort" placeholder="请输入规则排序" />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -66,12 +66,12 @@ const formData = ref({
 })
 const formRules = reactive({
   name: [{ required: true, message: '事件规则名称不能为空', trigger: 'blur' }],
-  status: [{ required: true, message: '状态：0停用 1启用不能为空', trigger: 'blur' }],
-  triggerForm: [{ required: true, message: '触发表单类型：task / record不能为空', trigger: 'blur' }],
-  triggerCondition: [{ required: true, message: '触发条件 JSON Array，如：[{field,op,value}]不能为空', trigger: 'blur' }],
-  execForm: [{ required: true, message: '执行表单类型：task / work_order不能为空', trigger: 'blur' }],
-  execAction: [{ required: true, message: '执行动作：start_task / finish_task / finish_work_order不能为空', trigger: 'blur' }],
-  sort: [{ required: true, message: '规则排序（数字小优先）不能为空', trigger: 'blur' }]
+  status: [{ required: true, message: '状态不能为空', trigger: 'blur' }],
+  triggerForm: [{ required: true, message: '触发表单类型不能为空', trigger: 'blur' }],
+  triggerCondition: [{ required: true, message: '触发条件不能为空', trigger: 'blur' }],
+  execForm: [{ required: true, message: '执行表单类型不能为空', trigger: 'blur' }],
+  execAction: [{ required: true, message: '执行动作不能为空', trigger: 'blur' }],
+  sort: [{ required: true, message: '规则排序不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 

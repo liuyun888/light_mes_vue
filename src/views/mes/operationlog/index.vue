@@ -8,10 +8,10 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="业务类型：1工单 2任务 3报工 4入库 5出库" prop="bizType">
+      <el-form-item label="业务类型" prop="bizType">
         <el-select
           v-model="queryParams.bizType"
-          placeholder="请选择业务类型：1工单 2任务 3报工 4入库 5出库"
+          placeholder="请选择业务类型"
           clearable
           class="!w-240px"
         >
@@ -27,19 +27,19 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="业务对象编号（快照，如工单编号）" prop="bizNo">
+      <el-form-item label="业务对象编号" prop="bizNo">
         <el-input
           v-model="queryParams.bizNo"
-          placeholder="请输入业务对象编号（快照，如工单编号）"
+          placeholder="请输入业务对象编号"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="操作类型：CREATE/UPDATE/DELETE/START/FINISH/CANCEL/APPROVE/REJECT等" prop="opType">
+      <el-form-item label="操作类型" prop="opType">
         <el-select
           v-model="queryParams.opType"
-          placeholder="请选择操作类型：CREATE/UPDATE/DELETE/START/FINISH/CANCEL/APPROVE/REJECT等"
+          placeholder="请选择操作类型"
           clearable
           class="!w-240px"
         >
@@ -55,10 +55,10 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="操作人姓名（快照）" prop="opUserName">
+      <el-form-item label="操作人姓名" prop="opUserName">
         <el-input
           v-model="queryParams.opUserName"
-          placeholder="请输入操作人姓名（快照）"
+          placeholder="请输入操作人姓名"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -103,12 +103,12 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="业务类型：1工单 2任务 3报工 4入库 5出库" align="center" prop="bizType" />
+      <el-table-column label="业务类型" align="center" prop="bizType" />
       <el-table-column label="业务对象ID" align="center" prop="bizId" />
-      <el-table-column label="业务对象编号（快照，如工单编号）" align="center" prop="bizNo" />
-      <el-table-column label="操作类型：CREATE/UPDATE/DELETE/START/FINISH/CANCEL/APPROVE/REJECT等" align="center" prop="opType" />
+      <el-table-column label="业务对象编号" align="center" prop="bizNo" />
+      <el-table-column label="操作类型" align="center" prop="opType" />
       <el-table-column label="操作人用户ID" align="center" prop="opUserId" />
-      <el-table-column label="操作人姓名（快照）" align="center" prop="opUserName" />
+      <el-table-column label="操作人姓名" align="center" prop="opUserName" />
       <el-table-column
         label="操作时间"
         align="center"
@@ -116,7 +116,7 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作内容描述（变更前后对比JSON）" align="center" prop="opContent" />
+      <el-table-column label="操作内容描述" align="center" prop="opContent" />
       <el-table-column label="操作" align="center" min-width="120px">
         <template #default="scope">
           <el-button

@@ -7,15 +7,15 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="表单类型：1销售订单 2生产计划 3装配工单" prop="formType">
-        <el-select v-model="formData.formType" placeholder="请选择表单类型：1销售订单 2生产计划 3装配工单">
+      <el-form-item label="表单类型" prop="formType">
+        <el-select v-model="formData.formType" placeholder="请选择表单类型">
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="单据编号（租户内唯一）" prop="formNo">
-        <el-input v-model="formData.formNo" placeholder="请输入单据编号（租户内唯一）" />
+      <el-form-item label="单据编号" prop="formNo">
+        <el-input v-model="formData.formNo" placeholder="请输入单据编号" />
       </el-form-item>
-      <el-form-item label="状态：0草稿 1已提交" prop="status">
+      <el-form-item label="状态" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio value="1">请选择字典生成</el-radio>
         </el-radio-group>
@@ -51,9 +51,9 @@ const formData = ref({
   remark: undefined
 })
 const formRules = reactive({
-  formType: [{ required: true, message: '表单类型：1销售订单 2生产计划 3装配工单不能为空', trigger: 'change' }],
-  formNo: [{ required: true, message: '单据编号（租户内唯一）不能为空', trigger: 'blur' }],
-  status: [{ required: true, message: '状态：0草稿 1已提交不能为空', trigger: 'blur' }]
+  formType: [{ required: true, message: '表单类型不能为空', trigger: 'change' }],
+  formNo: [{ required: true, message: '单据编号不能为空', trigger: 'blur' }],
+  status: [{ required: true, message: '状态不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 

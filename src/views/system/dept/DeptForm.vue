@@ -243,7 +243,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="授信期限(天)" prop="creditTerm">
+          <el-form-item label="授信期限" prop="creditTerm">
             <el-input-number
               v-model="formData.creditTerm"
               :min="0"

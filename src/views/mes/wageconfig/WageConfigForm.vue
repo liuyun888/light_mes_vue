@@ -7,28 +7,28 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="产品ID（维度含product时必填）" prop="productId">
-        <el-input v-model="formData.productId" placeholder="请输入产品ID（维度含product时必填）" />
+      <el-form-item label="产品ID" prop="productId">
+        <el-input v-model="formData.productId" placeholder="请输入产品ID" />
       </el-form-item>
-      <el-form-item label="工序ID（维度含procedure时必填）" prop="procedureId">
-        <el-input v-model="formData.procedureId" placeholder="请输入工序ID（维度含procedure时必填）" />
+      <el-form-item label="工序ID" prop="procedureId">
+        <el-input v-model="formData.procedureId" placeholder="请输入工序ID" />
       </el-form-item>
-      <el-form-item label="用户ID（维度含user时必填）" prop="userId">
-        <el-input v-model="formData.userId" placeholder="请输入用户ID（维度含user时必填）" />
+      <el-form-item label="用户ID" prop="userId">
+        <el-input v-model="formData.userId" placeholder="请输入用户ID" />
       </el-form-item>
-      <el-form-item label="计价方式：1计件 2计时" prop="pricingType">
-        <el-select v-model="formData.pricingType" placeholder="请选择计价方式：1计件 2计时">
+      <el-form-item label="计价方式" prop="pricingType">
+        <el-select v-model="formData.pricingType" placeholder="请选择计价方式">
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="工资单价（元/件 或 元/小时）" prop="unitPrice">
-        <el-input v-model="formData.unitPrice" placeholder="请输入工资单价（元/件 或 元/小时）" />
+      <el-form-item label="工资单价" prop="unitPrice">
+        <el-input v-model="formData.unitPrice" placeholder="请输入工资单价" />
       </el-form-item>
-      <el-form-item label="标准时产（个/小时），可为空" prop="stdQtyPerHour">
-        <el-input v-model="formData.stdQtyPerHour" placeholder="请输入标准时产（个/小时），可为空" />
+      <el-form-item label="标准时产" prop="stdQtyPerHour">
+        <el-input v-model="formData.stdQtyPerHour" placeholder="请输入标准时产" />
       </el-form-item>
-      <el-form-item label="标准工时（分钟/个），可为空" prop="stdMinutesPerItem">
-        <el-input v-model="formData.stdMinutesPerItem" placeholder="请输入标准工时（分钟/个），可为空" />
+      <el-form-item label="标准工时" prop="stdMinutesPerItem">
+        <el-input v-model="formData.stdMinutesPerItem" placeholder="请输入标准工时" />
       </el-form-item>
       <el-form-item label="备注" prop="remark">
         <el-input v-model="formData.remark" placeholder="请输入备注" />
@@ -65,8 +65,8 @@ const formData = ref({
   remark: undefined
 })
 const formRules = reactive({
-  pricingType: [{ required: true, message: '计价方式：1计件 2计时不能为空', trigger: 'change' }],
-  unitPrice: [{ required: true, message: '工资单价（元/件 或 元/小时）不能为空', trigger: 'blur' }]
+  pricingType: [{ required: true, message: '计价方式不能为空', trigger: 'change' }],
+  unitPrice: [{ required: true, message: '工资单价不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 

@@ -7,8 +7,8 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="单位名称，如：个、件、米、公斤" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入单位名称，如：个、件、米、公斤" />
+      <el-form-item label="单位名称" prop="name">
+        <el-input v-model="formData.name" placeholder="请输入单位名称" />
       </el-form-item>
       <el-form-item label="备注" prop="remark">
         <el-input v-model="formData.remark" placeholder="请输入备注" />
@@ -39,7 +39,7 @@ const formData = ref({
   remark: undefined
 })
 const formRules = reactive({
-  name: [{ required: true, message: '单位名称，如：个、件、米、公斤不能为空', trigger: 'blur' }]
+  name: [{ required: true, message: '单位名称不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 

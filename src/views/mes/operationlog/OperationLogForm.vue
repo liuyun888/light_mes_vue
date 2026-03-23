@@ -7,27 +7,27 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="业务类型：1工单 2任务 3报工 4入库 5出库" prop="bizType">
-        <el-select v-model="formData.bizType" placeholder="请选择业务类型：1工单 2任务 3报工 4入库 5出库">
+      <el-form-item label="业务类型" prop="bizType">
+        <el-select v-model="formData.bizType" placeholder="请选择业务类型">
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
       <el-form-item label="业务对象ID" prop="bizId">
         <el-input v-model="formData.bizId" placeholder="请输入业务对象ID" />
       </el-form-item>
-      <el-form-item label="业务对象编号（快照，如工单编号）" prop="bizNo">
-        <el-input v-model="formData.bizNo" placeholder="请输入业务对象编号（快照，如工单编号）" />
+      <el-form-item label="业务对象编号" prop="bizNo">
+        <el-input v-model="formData.bizNo" placeholder="请输入业务对象编号" />
       </el-form-item>
-      <el-form-item label="操作类型：CREATE/UPDATE/DELETE/START/FINISH/CANCEL/APPROVE/REJECT等" prop="opType">
-        <el-select v-model="formData.opType" placeholder="请选择操作类型：CREATE/UPDATE/DELETE/START/FINISH/CANCEL/APPROVE/REJECT等">
+      <el-form-item label="操作类型" prop="opType">
+        <el-select v-model="formData.opType" placeholder="请选择操作类型">
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
       <el-form-item label="操作人用户ID" prop="opUserId">
         <el-input v-model="formData.opUserId" placeholder="请输入操作人用户ID" />
       </el-form-item>
-      <el-form-item label="操作人姓名（快照）" prop="opUserName">
-        <el-input v-model="formData.opUserName" placeholder="请输入操作人姓名（快照）" />
+      <el-form-item label="操作人姓名" prop="opUserName">
+        <el-input v-model="formData.opUserName" placeholder="请输入操作人姓名" />
       </el-form-item>
       <el-form-item label="操作时间" prop="opTime">
         <el-date-picker
@@ -37,7 +37,7 @@
           placeholder="选择操作时间"
         />
       </el-form-item>
-      <el-form-item label="操作内容描述（变更前后对比JSON）" prop="opContent">
+      <el-form-item label="操作内容描述" prop="opContent">
         <Editor v-model="formData.opContent" height="150px" />
       </el-form-item>
     </el-form>
@@ -72,11 +72,11 @@ const formData = ref({
   opContent: undefined
 })
 const formRules = reactive({
-  bizType: [{ required: true, message: '业务类型：1工单 2任务 3报工 4入库 5出库不能为空', trigger: 'change' }],
+  bizType: [{ required: true, message: '业务类型不能为空', trigger: 'change' }],
   bizId: [{ required: true, message: '业务对象ID不能为空', trigger: 'blur' }],
-  opType: [{ required: true, message: '操作类型：CREATE/UPDATE/DELETE/START/FINISH/CANCEL/APPROVE/REJECT等不能为空', trigger: 'change' }],
+  opType: [{ required: true, message: '操作类型不能为空', trigger: 'change' }],
   opUserId: [{ required: true, message: '操作人用户ID不能为空', trigger: 'blur' }],
-  opUserName: [{ required: true, message: '操作人姓名（快照）不能为空', trigger: 'blur' }],
+  opUserName: [{ required: true, message: '操作人姓名不能为空', trigger: 'blur' }],
   opTime: [{ required: true, message: '操作时间不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref

@@ -10,21 +10,21 @@
       <el-form-item label="方案名称" prop="name">
         <el-input v-model="formData.name" placeholder="请输入方案名称" />
       </el-form-item>
-      <el-form-item label="业务类型：1工单 2任务 3报工" prop="bizType">
-        <el-select v-model="formData.bizType" placeholder="请选择业务类型：1工单 2任务 3报工">
+      <el-form-item label="业务类型" prop="bizType">
+        <el-select v-model="formData.bizType" placeholder="请选择业务类型">
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="使用范围：1全部人 2指定生产人员" prop="scopeType">
-        <el-select v-model="formData.scopeType" placeholder="请选择使用范围：1全部人 2指定生产人员">
+      <el-form-item label="使用范围" prop="scopeType">
+        <el-select v-model="formData.scopeType" placeholder="请选择使用范围">
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="指定人员ID列表 JSON Array<Long>（scope_type=2时填写）" prop="scopeUserIds">
-        <el-input v-model="formData.scopeUserIds" placeholder="请输入指定人员ID列表 JSON Array<Long>（scope_type=2时填写）" />
+      <el-form-item label="指定人员ID列表" prop="scopeUserIds">
+        <el-input v-model="formData.scopeUserIds" placeholder="请输入指定人员ID列表" />
       </el-form-item>
-      <el-form-item label="筛选条件 JSON Array<{field,op,value}>" prop="conditions">
-        <el-input v-model="formData.conditions" placeholder="请输入筛选条件 JSON Array<{field,op,value}>" />
+      <el-form-item label="筛选条件" prop="conditions">
+        <el-input v-model="formData.conditions" placeholder="请输入筛选条件" />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -56,9 +56,9 @@ const formData = ref({
 })
 const formRules = reactive({
   name: [{ required: true, message: '方案名称不能为空', trigger: 'blur' }],
-  bizType: [{ required: true, message: '业务类型：1工单 2任务 3报工不能为空', trigger: 'change' }],
-  scopeType: [{ required: true, message: '使用范围：1全部人 2指定生产人员不能为空', trigger: 'change' }],
-  conditions: [{ required: true, message: '筛选条件 JSON Array<{field,op,value}>不能为空', trigger: 'blur' }]
+  bizType: [{ required: true, message: '业务类型不能为空', trigger: 'change' }],
+  scopeType: [{ required: true, message: '使用范围不能为空', trigger: 'change' }],
+  conditions: [{ required: true, message: '筛选条件不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 

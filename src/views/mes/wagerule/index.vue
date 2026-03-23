@@ -8,32 +8,32 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="状态：0草稿 1执行中" prop="status">
+      <el-form-item label="状态" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择状态：0草稿 1执行中"
+          placeholder="请选择状态"
           clearable
           class="!w-240px"
         >
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="取数维度 JSON Array&lt;String&gt;，如 [\"product\",\"procedure\",\"user\"]" prop="dimensions">
+      <el-form-item label="取数维度" prop="dimensions">
         <el-input
           v-model="queryParams.dimensions"
-          placeholder="请输入取数维度 JSON Array<String>，如 [\"product\",\"procedure\",\"user\"]"
+          placeholder="请输入取数维度"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item
-        label="优先级组合 JSON Array&lt;Array&lt;String&gt;&gt;，如 [[\"product\",\"procedure\"],[\"procedure\"]]"
+        label="优先级组合"
         prop="priority"
       >
         <el-input
           v-model="queryParams.priority"
-          placeholder="请输入优先级组合 JSON Array<Array<String>>，如 [[\"product\",\"procedure\"],[\"procedure\"]]"
+          placeholder="请输入优先级组合"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -87,14 +87,14 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="状态：0草稿 1执行中" align="center" prop="status" />
+      <el-table-column label="状态" align="center" prop="status" />
       <el-table-column
-        label="取数维度 JSON Array&lt;String&gt;"
+        label="取数维度"
         align="center"
         prop="dimensions"
       />
       <el-table-column
-        label="优先级组合 JSON Array&lt;Array&lt;String&gt;&gt;"
+        label="优先级组合"
         align="center"
         prop="priority"
       />

@@ -10,11 +10,11 @@
       <el-form-item label="用户ID" prop="userId">
         <el-input v-model="formData.userId" placeholder="请输入用户ID" />
       </el-form-item>
-      <el-form-item label="页面编码，如：work_order_list / task_list" prop="pageCode">
-        <el-input v-model="formData.pageCode" placeholder="请输入页面编码，如：work_order_list / task_list" />
+      <el-form-item label="页面编码" prop="pageCode">
+        <el-input v-model="formData.pageCode" placeholder="请输入页面编码" />
       </el-form-item>
-      <el-form-item label="列配置 JSON Array，格式：[{field,label,visible,sort}]" prop="config">
-        <el-input v-model="formData.config" placeholder="请输入列配置 JSON Array，格式：[{field,label,visible,sort}]" />
+      <el-form-item label="列配置" prop="config">
+        <el-input v-model="formData.config" placeholder="请输入列配置" />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -44,8 +44,8 @@ const formData = ref({
 })
 const formRules = reactive({
   userId: [{ required: true, message: '用户ID不能为空', trigger: 'blur' }],
-  pageCode: [{ required: true, message: '页面编码，如：work_order_list / task_list不能为空', trigger: 'blur' }],
-  config: [{ required: true, message: '列配置 JSON Array，格式：[{field,label,visible,sort}]不能为空', trigger: 'blur' }]
+  pageCode: [{ required: true, message: '页面编码不能为空', trigger: 'blur' }],
+  config: [{ required: true, message: '列配置不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 

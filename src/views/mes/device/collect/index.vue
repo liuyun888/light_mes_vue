@@ -8,7 +8,7 @@
       class="mb-4"
     />
     <el-form inline label-width="100px">
-      <el-form-item label="设备ID（可选）">
+      <el-form-item label="设备ID">
         <el-input-number v-model="deviceId" :min="1" clearable class="!w-200px" placeholder="留空=全部" />
       </el-form-item>
       <el-form-item>

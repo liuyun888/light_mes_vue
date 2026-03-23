@@ -7,8 +7,8 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="工单编号（租户内唯一）" prop="orderNo">
-        <el-input v-model="formData.orderNo" placeholder="请输入工单编号（租户内唯一）" />
+      <el-form-item label="工单编号" prop="orderNo">
+        <el-input v-model="formData.orderNo" placeholder="请输入工单编号" />
       </el-form-item>
       <el-form-item label="产品" prop="productId">
         <el-select
@@ -125,7 +125,7 @@ const formData = ref({
   remark: undefined
 })
 const formRules = reactive({
-  orderNo: [{ required: true, message: '工单编号（租户内唯一）不能为空', trigger: 'blur' }],
+  orderNo: [{ required: true, message: '工单编号不能为空', trigger: 'blur' }],
   productId: [{ required: true, message: '请选择产品', trigger: 'change' }],
   planQty: [{ required: true, message: '计划数量不能为空', trigger: 'blur' }]
 })
